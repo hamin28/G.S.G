@@ -39,10 +39,21 @@ public class RoomManager implements AutoCloseable {
             JsonObject ack = new JsonObject(); ack.addProperty("requestType", type);
             switch (type) {
                 case "JOIN" -> {
-                    if (user.nickname != null) throw new RequestException("ALREADY_JOINED", "이미 등록된 연결입니다.");
                     String name = text(payload, "nickname", 12);
-                    if (!nicknames.add(name)) throw new RequestException("NICKNAME_TAKEN", "사용 중인 닉네임입니다.");
-                    user.nickname = name; ack.addProperty("playerId", user.playerId);
+                    if (user.nickname == null) {
+                        if (!nicknames.add(name)) throw new RequestException("NICKNAME_TAKEN", "사용 중인 닉네임입니다.");
+                        user.nickname = name;
+                    } else if (!user.nickname.equals(name)) {
+                        if (!nicknames.add(name)) throw new RequestException("NICKNAME_TAKEN", "사용 중인 닉네임입니다.");
+                        nicknames.remove(user.nickname);
+                        user.nickname = name;
+                        if (user.currentRoom != null) {
+                            JsonObject state = user.currentRoom.toState();
+                            for (GameUser member : user.currentRoom.users)
+                                events.add(new Event(member, "ROOM_STATE", state));
+                        }
+                    }
+                    ack.addProperty("playerId", user.playerId);
                     ack.addProperty("nickname", name); ack.addProperty("balance", user.balance);
                 }
                 case "LIST_ROOMS" -> events.add(new Event(user, "ROOM_LIST", roomList()));
@@ -103,6 +114,18 @@ public class RoomManager implements AutoCloseable {
                     GameRoom room = requireRoom(user);
                     room.rules.leave(room.seatFor(user));
                     ack.addProperty("roomId", room.roomId); updates(room, events, false);
+                }
+                case "CHAT" -> {
+                    GameRoom room = requireRoom(user);
+                    // 현 UI는 text, 프로토콜 초안은 message를 보내므로 두 필드를 모두 받는다.
+                    String message = text(payload, payload.has("text") ? "text" : "message", 200);
+                    JsonObject chat = new JsonObject();
+                    chat.addProperty("playerId", user.playerId);
+                    chat.addProperty("nickname", user.nickname);
+                    chat.addProperty("text", message);
+                    chat.addProperty("message", message);
+                    for (GameUser member : room.users)
+                        events.add(new Event(member, "CHAT_MESSAGE", chat));
                 }
                 default -> {
                     MatchEngine.Action action = action(type, payload);
