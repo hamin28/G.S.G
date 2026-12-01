@@ -1,9 +1,5 @@
 package gsg.client.ui;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -23,6 +19,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 
 // [8-5] 게임방 화면의 "조종 담당".
 //       서버가 보낸 이벤트(ROOM_STATE, DEALER_SELECTION, GAME_START/STATE, GAME_OVER, ROOM_LEFT)를 받아서
