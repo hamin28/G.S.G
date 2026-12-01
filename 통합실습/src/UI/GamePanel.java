@@ -265,6 +265,11 @@ public class GamePanel extends JPanel {
         List<Integer> floorIds = idList(Jx.arr(b, "floor"));
         int stock = Jx.num(b, "stockCount", 0);
 
+        // [8-8] 폭탄패: 서버가 알려 준 폭탄 기회(ownTokens)만큼 손패 줄 끝에 폭탄패를 붙임. 클릭하면 DECK_ONLY
+        // 서버 MatchEngine.View.ownTokens(정수) = 남은 폭탄 뒤집기 기회 (폭탄 1회당 2회)
+        int bombs = Jx.count(b.get("ownTokens"));
+        for (int i = 0; i < bombs; i++) handIds.add(CardCatalog.BOMB_ID);
+
         // 내 손패는 "내 차례의 PLAY 단계"에서만 클릭해서 낼 수 있음
         felt.setHand(handIds, myTurn && "PLAY".equals(phase));
         felt.setFloor(floorIds);
@@ -272,10 +277,10 @@ public class GamePanel extends JPanel {
         felt.setReadyButton(false, false, "준비");
 
         felt.setOpponentText("상대: " + opponentName
-                + "   점수 " + Jx.num(b, "opponentScore", 0)
+                + "   점수 " + Jx.score(b, "opponentScore")
                 + "   획득 " + Jx.count(b.get("opponentCaptures")) + "장");
         felt.setMyInfoText("나: " + session.nickname
-                + "   점수 " + Jx.num(b, "ownScore", 0)
+                + "   점수 " + Jx.score(b, "ownScore")
                 + "   고 " + Jx.num(b, "ownGo", 0)
                 + "   획득 " + Jx.count(b.get("ownCaptures")) + "장"
                 + "   (더미 " + stock + "장)");
@@ -305,12 +310,12 @@ public class GamePanel extends JPanel {
         } else if ("GO_STOP".equals(phase)) {
             // [7-3] 고/스톱 선택창을 [8-8]에서 서버 요청(GO / STOP)과 연결
             felt.setStatusText("고 또는 스톱을 선택하세요.");
-            askGoStop(Jx.num(b, "ownScore", 0));
+            askGoStop(Jx.score(b, "ownScore"));
         } else {
             felt.setStatusText("진행 중: " + phase);   // TODO(확인): 이 외의 단계가 있는지
         }
-        // TODO: 흔들기(SHAKE), 폭탄(BOMB), 서비스패(SERVICE), 폭탄 뒤집기(DECK_ONLY)는
-        //       서버 규칙이 어떤 상황에서 요구하는지 확인한 뒤 같은 방식으로 sendAction("SHAKE", cardId) 등을 연결
+        // TODO: 흔들기(SHAKE), 서비스패(SERVICE)는 서버 규칙이 어떤 상황에서 요구하는지 확인한 뒤 같은 방식으로 연결
+        //       (폭탄 BOMB / 폭탄 뒤집기 DECK_ONLY는 onCardClick, 폭탄패는 CardCatalog.BOMB_ID)
     }
 
     // Card 객체 배열 -> 카드 ID 목록
@@ -328,7 +333,46 @@ public class GamePanel extends JPanel {
     // 손패의 카드를 클릭 -> GAME_ACTION / PLAY
     private void onCardClick(int cardId) {
         felt.lockHand();             // 응답이 올 때까지 다시 클릭되지 않게
-        sendAction("PLAY", cardId);
+        if (cardId == CardCatalog.BOMB_ID) {
+            sendAction("DECK_ONLY", null);          // 폭탄패: 손패 대신 더미만 뒤집기
+        } else if (cardId >= 49 && cardId <= 50) {
+            sendAction("SERVICE", cardId);          // 서비스패(보너스): PLAY가 아니라 SERVICE
+        } else if (isBomb(cardId)) {
+            sendAction("BOMB", cardId);             // 같은 월 3장 + 바닥 1장: 폭탄
+        } else if (isShake(cardId)) {
+            // 같은 월 3장 + 바닥 0장: 흔들기 여부를 물음 (예 = SHAKE, 아니오 = 그냥 PLAY)
+            showPrompt("흔들기", "같은 월 패 3장을 가지고 있습니다. 흔들겠습니까?",
+                    new String[] {"흔들기", "그냥 내기"},
+                    i -> sendAction(i == 0 ? "SHAKE" : "PLAY", cardId));
+        } else {
+            sendAction("PLAY", cardId);
+        }
+    }
+
+    // [8-8] 같은 월 카드 수 세기 (일반 패 1~48만)
+    private int countMonth(String key, int month) {
+        if (lastState == null) return 0;
+        int n = 0;
+        for (int id : idList(Jx.arr(lastState, key))) {
+            if (id >= 1 && id <= 48 && (id - 1) / 4 == month) n++;
+        }
+        return n;
+    }
+
+    // [8-8] 흔들기: 손패에 같은 월 3장 이상 + 바닥에 그 월 없음
+    // 서버 SpecialRules.canShake: 같은 월 손패 정확히 3장 + 바닥 0장 (이미 흔든 월은 서버가 거절). PLAY로 그냥 내는 것도 허용됨
+    private boolean isShake(int cardId) {
+        if (cardId < 1 || cardId > 48) return false;
+        int m = (cardId - 1) / 4;
+        return countMonth("ownHand", m) == 3 && countMonth("floor", m) == 0;
+    }
+
+    // [8-8] 폭탄 조건: 손패에 같은 월이 3장 이상이고 바닥에도 그 월이 있을 때 (일반 패 1~48만)
+    private boolean isBomb(int cardId) {
+        if (cardId < 1 || cardId > 48) return false;
+        int m = (cardId - 1) / 4;
+        // 서버 SpecialRules.canBomb: 같은 월 손패 정확히 3장 + 바닥 정확히 1장
+        return countMonth("ownHand", m) == 3 && countMonth("floor", m) == 1;
     }
 
     // [8-8] GAME_ACTION: 최신 상태의 gameId, roundNumber(또는 roundId), version을 그대로 붙여 보낸다.
@@ -385,6 +429,17 @@ public class GamePanel extends JPanel {
 
     // GAME_OVER: gameId, roomId, roundNumber, reason, winnerId, settlement, results[playerId, balance, bankrupt], nextDealerId ...
     // TODO(확인): settlement 안의 필드 이름. 지금은 안에 있는 값을 "이름: 값"으로 그대로 보여 줌
+    // 정산 항목 이름을 읽기 쉬운 한글로. 서버 GoStopRules.Settlement: baseScore, goBonus, factors{}, calculatedAmount, paidAmount
+    private static String settlementLabel(String key) {
+        switch (key) {
+            case "baseScore": return "기본 점수";
+            case "goBonus": return "고 보너스";
+            case "calculatedAmount": return "계산 금액";
+            case "paidAmount": return "실제 지급액";
+            default: return key;
+        }
+    }
+
     public void onGameOver(JsonObject b) {
         if (roomId == null) return;
         closePrompt();
@@ -415,7 +470,12 @@ public class GamePanel extends JPanel {
             sb.append("\n[정산]\n");
             for (Map.Entry<String, JsonElement> en : settlement.entrySet()) {
                 if (en.getValue().isJsonPrimitive()) {
-                    sb.append(en.getKey()).append(": ").append(en.getValue().getAsString()).append("\n");
+                    sb.append(settlementLabel(en.getKey())).append(": ").append(en.getValue().getAsString()).append("\n");
+                } else if ("factors".equals(en.getKey()) && en.getValue().isJsonObject()) {
+                    // 배율 항목들 (키 이름은 서버가 정한 그대로 표시)
+                    for (Map.Entry<String, JsonElement> f : en.getValue().getAsJsonObject().entrySet()) {
+                        sb.append("배율 ").append(f.getKey()).append(": x").append(f.getValue().getAsString()).append("\n");
+                    }
                 }
             }
         }

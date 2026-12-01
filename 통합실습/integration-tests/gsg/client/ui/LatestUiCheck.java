@@ -17,12 +17,12 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 
 /** 원본 MainFrame/LobbyPanel/GamePanel을 그대로 생성해 실제 버튼·카드와 TCP를 검사한다. */
-public final class OriginalUiCheck {
+public final class LatestUiCheck {
     private static final List<Ui> opened=new CopyOnWriteArrayList<>();
     private static final Set<Window> recorded=Collections.newSetFromMap(new IdentityHashMap<>());
     private static final List<String> messages=new CopyOnWriteArrayList<>();
     private static int moves, selections, normalEnds;
-    private static boolean serviceRejection,scoreMismatch;
+    private static boolean serviceRejection,scoreMismatch; private static int serviceSuccess, scoreChecks;
 
     private static Object field(Object object,String name) {
         try { Field f=object.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(object); }
@@ -115,7 +115,8 @@ public final class OriginalUiCheck {
                 }
                 continue;
             }
-            JButton option=button(dialog,"스톱");
+            JButton option=button(dialog,"흔들기");
+            if(option==null) option=button(dialog,"스톱");
             if(option==null) option=button(dialog,"피로 사용");
             if(option!=null) { selections++; option.doClick(); continue; }
             for(Component c:components(dialog)) if(c instanceof JOptionPane pane) {
@@ -144,7 +145,7 @@ public final class OriginalUiCheck {
         TestServer seeded=args.length==0 ? new TestServer(5) : null;
         int port=seeded==null ? Integer.parseInt(args[0]) : seeded.port();
         try(AutoCloseable server=seeded==null ? () -> {} : seeded) {
-            for(int attempt=0;attempt<4;attempt++) {
+            for(int attempt=0;attempt<6;attempt++) {
                 try(Ui a=new Ui(port,"화면A"+attempt,0); Ui b=new Ui(port,"화면B"+attempt,1)) {
                     save(a,"lobby");
                     click(a.frame,"방 만들기"); await(a::inRoom,"방 생성 후 입장");
@@ -177,6 +178,7 @@ public final class OriginalUiCheck {
                                 for(int i=0;i<hand.size();i++) if(Jx.num(hand.get(i).getAsJsonObject(),"id",0)>=49) { choice=i; wasService.set(true); break; }
                             }
                             if(choice<0) for(int i=0;i<hand.size();i++) if(Jx.num(hand.get(i).getAsJsonObject(),"id",0)<49) { choice=i; break; }
+                            if(choice<0 && Jx.num(live,"ownTokens",0)>0) choice=hand.size();
                             if(choice<0) return;
                             clicked.set(live.deepCopy());
                             JPanel handPanel=(JPanel)field(actor.felt,"hand");
@@ -184,20 +186,18 @@ public final class OriginalUiCheck {
                         });
                         JsonObject old=clicked.get();
                         if(old==null) break; // 원본 화면에는 손패 없이 DECK_ONLY를 보내는 조작이 없다.
-                        if(wasService.get()) {
-                            await(() -> messages.stream().anyMatch(m -> m.contains("서비스패는 SERVICE로 사용")),"원본 서비스패 PLAY 거절 확인");
-                            check(Jx.lng(actor.state,"version",-1)==Jx.lng(old,"version",-2),"거절 시 상태 보존");
-                            serviceRejection=true;
-                            System.out.println("KNOWN LIMIT: 원본 UI 서비스패 클릭은 PLAY를 전송해 서버가 거절함");
-                        } else {
-                            long version=Jx.lng(old,"version",-1);
-                            await(() -> a.over!=null || Jx.lng(actor.state,"version",-1)>version,"원본 카드 제출 응답");
-                            moves++;
-                        }
-                        if(a.state!=null && b.state!=null) {
-                            JsonObject score=Jx.obj(actor.state,"ownScore");
-                            if(score!=null && Jx.num(score,"total",0)>0 && Jx.num(actor.state,"ownScore",0)==0) scoreMismatch=true;
-                        }
+                        long version=Jx.lng(old,"version",-1);
+                        await(() -> a.over!=null || Jx.lng(actor.state,"version",-1)>version,"latest UI action response");
+                        moves++;
+                        if(wasService.get()) serviceSuccess++;
+                        edt(() -> {
+                            JsonObject live=(JsonObject)field(actor.panel,"lastState");
+                            if(live!=null && Jx.score(live,"ownScore")>0) {
+                                JLabel label=(JLabel)field(actor.felt,"myInfo");
+                                check(label.getText().contains("점수 "+Jx.score(live,"ownScore")),"actual score label");
+                                scoreChecks++;
+                            }
+                        });
                         if(moves>=2 && moves<=4) { save(a,"game-A"); save(b,"game-B"); }
                     }
                     if(a.over!=null) {
@@ -209,14 +209,14 @@ public final class OriginalUiCheck {
                         await(() -> !a.inRoom() && b.over!=null,"원본 퇴장 버튼과 상대 결과");
                     }
                     save(a,"after-A"); save(b,"after-B");
-                    if(normalEnds>0 && serviceRejection && scoreMismatch) break;
+                    if(normalEnds>=3 && serviceSuccess>0 && scoreChecks>0) break;
                 }
             }
         } finally { edt(dialogs::stop); }
-        check(moves>0 && selections>0,"원본 카드와 선택 입력 검사 필요");
+        check(moves>0 && selections>0 && normalEnds>0 && serviceSuccess>0 && scoreChecks>0,"latest UI coverage");
         System.out.println("PASS: 원본 MainFrame 로비·방 생성/입장·준비·선결정·카드 제출/선택 (카드 "+moves+"회, 선택 "+selections+"회)");
         System.out.println("PASS: 원본 화면에서 정상 종료/정산 "+normalEnds+"판 (부족한 행동은 수정하지 않음)");
-        System.out.println("KNOWN LIMIT: 점수 객체를 숫자로 읽어 0점 표시="+scoreMismatch+", 서비스패 연결 누락 재현="+serviceRejection);
+        System.out.println("PASS: service actions="+serviceSuccess+", nonzero score label checks="+scoreChecks);
         System.out.println("PASS: 원본 화면 캡처 target/ui-check/*.png");
     }
 }

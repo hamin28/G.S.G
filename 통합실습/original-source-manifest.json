@@ -1,18 +1,202 @@
 {
   "repository": "https://github.com/hamin28/G.S.G.git",
-  "commit": "a772a84cf99401b7719b55587ebbe2b63947b62b",
+  "commit": "03508c1b81ef28de89621cabd4509da595956804",
   "files": [
     {
-      "path": ".gitignore",
-      "sha256": "8C1315AED681B8357649A2646244F0E411A4CF4DD7E6F9EFBA5AC046A0FC2123"
+      "path": "src/GameLogic/GAME_LOGIC.md",
+      "sha256": "11492D1BC0A39ACFC77843898F29FC1E20C36F0C01A46B1CC58E14E6107CFE46"
     },
     {
-      "path": "README.md",
-      "sha256": "D1630AC2A4B117E1A442D28AD8486E18F647403C59CC04B77729D1EEF3B50448"
+      "path": "src/GameLogic/pom.xml",
+      "sha256": "B16FFDDBBD0B98B5EA1FE3057527BFF842471836BEA5B46030EDA4E68D702E23"
+    },
+    {
+      "path": "src/GameLogic/README.md",
+      "sha256": "3372CDB0754402F29C296F2D8D0420BD0350CF6B342274CBACDA65388EB2EB96"
+    },
+    {
+      "path": "src/GameLogic/run-checks.ps1",
+      "sha256": "C92B2F7316782AAAB2408EE2503ED3B1A19AEEE70476D5377FBD86A65A712DD2"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS.txt",
+      "sha256": "6859A6C7A3B854013456D58F790DFEED4B40CF593116B2F978F8861E7CCC306B"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS_JDK21.txt",
+      "sha256": "6859A6C7A3B854013456D58F790DFEED4B40CF593116B2F978F8861E7CCC306B"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS_JDK26.txt",
+      "sha256": "6859A6C7A3B854013456D58F790DFEED4B40CF593116B2F978F8861E7CCC306B"
+    },
+    {
+      "path": "src/GameLogic/검증기록.md",
+      "sha256": "514AB9E19058CED57E43BC139F2A60BE7F527DA29B20ADE0CCA5E11E54074FE5"
+    },
+    {
+      "path": "src/server/GameRoom.java",
+      "sha256": "DBEFA08D6CE824A41E5D0CD2BE5FF745DFBA4BCAC71A637D41F7FDD0C5E1E4B3"
+    },
+    {
+      "path": "src/server/GameUser.java",
+      "sha256": "0FF47B637B3C8D05183A4BE9A9795224CD5922DDFFB71167D8ADFAD8C8E7DE3D"
+    },
+    {
+      "path": "src/server/NETWORK_SERVER.md",
+      "sha256": "3931C86DC3AA4D36D1FD1E9D6157C26A3A110885319A5B9EB341634F31F7BF82"
+    },
+    {
+      "path": "src/server/RoomManager.java",
+      "sha256": "3D8A8D24464B97A50BC9664104B9AAED21037400A0F088444CE673263D4C23BB"
+    },
+    {
+      "path": "src/server/ServerMain.java",
+      "sha256": "25C42CA9BED0942BB20D70D3FB95BFF7AB03FCCB41716CF7FE9095835FC96FE8"
+    },
+    {
+      "path": "src/UI/CardCatalog.java",
+      "sha256": "D00A49F6FD196817950FAA8E510F36BF2F6069E6D0B60934D6640193D0BDEB04"
+    },
+    {
+      "path": "src/UI/CardView.java",
+      "sha256": "81886A760B4276A33A62C2619E3900E97F01D5E8D674C9858C22DFDEAC184A0E"
+    },
+    {
+      "path": "src/UI/ClientMain.java",
+      "sha256": "F96711B1035950C2DB646BB3A0F05F5BA7DBA72F4AA4AB73F1178C51B53FEDA6"
+    },
+    {
+      "path": "src/UI/FeltPanel.java",
+      "sha256": "F4D354A6B90374A58379B57E15E24126120FE478EC9CBCFF5118FDBBAACED855"
+    },
+    {
+      "path": "src/UI/GameClient.java",
+      "sha256": "C7804D6E9A373BB6AEA91E269AE3C8A56F7E6060B42368C5D1AF5281EFA02DA2"
+    },
+    {
+      "path": "src/UI/GamePanel.java",
+      "sha256": "D334462D646E6CBA3156404320107BAA486FC192A5BAB86B6E3142E077E09505"
+    },
+    {
+      "path": "src/UI/Jx.java",
+      "sha256": "A6069D0CFEA172F1EFCA51AAFB4BDD2CCE4C911CDB5E45478509992E90BE0F5C"
+    },
+    {
+      "path": "src/UI/LobbyPanel.java",
+      "sha256": "290BA4F9F813EEBFDE870DFF071540068550F9EA0A10CD802CDBD10BCD4D06F1"
+    },
+    {
+      "path": "src/UI/MainFrame.java",
+      "sha256": "E17A1CB106897FEEA65265F5240ECC9CFF340D98FAAADE7BF30D48A24608CCA2"
+    },
+    {
+      "path": "src/UI/RoomRow.java",
+      "sha256": "61D20A099380E12E288F81DFEE72A7E59A0917B0BDB287613D4DC9002ECF1D8F"
+    },
+    {
+      "path": "src/UI/Session.java",
+      "sha256": "9C16CF972FEE8B9777DA926AEB782E8097F03E04901CE33D8C45A0AB80D4F99D"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/Card.java",
+      "sha256": "6B423E524CA905E28D71A1FEC819F339A1E05B1BCD6A5F243D950DA288CBE4EC"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/CardMatcher.java",
+      "sha256": "81E0ED40A12602367273149EFD7FDE7732EC5386C4D66F8701B2B4CA4DA9B4B9"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/CardType.java",
+      "sha256": "C5A0C5885BA9BB309B0ED30EF35BBA9BE6E1126E46ACC8A0F115BF929B07DD70"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/DealerSelection.java",
+      "sha256": "806F51AFAC885A23FA3E9AAC97F2B1B0CEB7DFD4C3A4916F7661D533CC99B511"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/DeckManager.java",
+      "sha256": "8640008A17DA78D089836F2D18F87D92B3D28114483A5CE7BE3A512BEB0F8A42"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/GameState.java",
+      "sha256": "58025584BA2D33E11ECBB04421B671D6AFECB5161736346B017946C5ED9105CD"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/GoStopRules.java",
+      "sha256": "AA2A2F76AA7393C32100DDCB3D1E8CB6533607D226E28F71693504B94BC9DD75"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/LogicConsole.java",
+      "sha256": "9FB77642547B7FF891E93ED76B5C484165A1DA32DBDC3ECDB07E1C75F7E79AFF"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/MatchEngine.java",
+      "sha256": "8A965F53FD297D575EA8588319D0576B7EEE3F702A4B66FE99CB957A8745F4F4"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/RoomRules.java",
+      "sha256": "074ECF85E1DFF601CEBF405C9980EC2F9F2060D752EFB831495DA9D5D118C490"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/RoundInitializer.java",
+      "sha256": "7E07087DBAC1098ECC15E8F17371D9B3B0130F35DD074F28772A4F68ED38A57C"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/ScoreCalculator.java",
+      "sha256": "B3F53D1458E5AC58E389F375C021DB23F92CD63194D33080C530CE1968B5838A"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/SettlementCalculator.java",
+      "sha256": "F1AA7A3AEC988041EB33212DCFDCC1E646219EF73A5CDC315AE1AB51F3D69EAA"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/SpecialRules.java",
+      "sha256": "05D258133F7BEC508FC78568261307C6BA6AFE7E99623328569615FA63231AC8"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnEngine.java",
+      "sha256": "908811FE694868253CF68EE8ED5C1CD3906E176E4887D5A7DA0FFABF7BCE371E"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnMatcher.java",
+      "sha256": "8E75B62870833124EB01BBE42AF67E2613EAB8D76D53F5A3B63D3123B17CA771"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnState.java",
+      "sha256": "3D8D2820C0A7D77D40BAB5BD39276FF7EB61BFB7EE72A33C9B9CE9F994C42EFE"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/FullGameCheck.java",
+      "sha256": "D9586CFFFB82D999E5EA0665B1BC604D5E4E93E7C487142A7BE4C117E17E7498"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/GameRulesCheck.java",
+      "sha256": "413AAFE4722C0FF5C729426B3C0ECC7FA1477D7D7CB18B4BACD9ADA6D9BF3F6B"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step5Check.java",
+      "sha256": "87E2CCCA540B1C6F24709C38C1F862370B99F5D3BAB843C64C700DF152C17B18"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step6Check.java",
+      "sha256": "062A32633947E416BDAF0B5C7D803CC4B5C5515B05FF28537D9C3269E7C6CC1C"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step7Check.java",
+      "sha256": "D628922DA6E76CBDAD5F65F7361CDBB5EB307D43E81A2BC02C90AE7DDFF3164D"
+    },
+    {
+      "path": "src/server/protocol/Message.java",
+      "sha256": "F2FFC27C5A8FAD5AE06AFC04CB72630A7C0A3F0B88606298032DD5924A1D8137"
     },
     {
       "path": "data/cards.json",
       "sha256": "36DC061C15D9F1F66CAF1BF69C9226A34C583B39FB09FAC123C0744E5F26C357"
+    },
+    {
+      "path": "docs/card-resources.md",
+      "sha256": "263F4992FE8CA6A4F4336685E3C49BA25257A8B2F2A184701224010D0755F078"
     },
     {
       "path": "docs/CLIENT_UI.md",
@@ -23,16 +207,12 @@
       "sha256": "209D921E9191E348425589382BF2CFADC657C181AE0996377DB5D21A294E189E"
     },
     {
-      "path": "docs/card-resources.md",
-      "sha256": "263F4992FE8CA6A4F4336685E3C49BA25257A8B2F2A184701224010D0755F078"
-    },
-    {
       "path": "docs/protocol.md",
       "sha256": "96F847ECA5C6668EF8DAEEC48A64B2CF0FBC281D9AA38BF441F007E7740C32FB"
     },
     {
       "path": "docs/server.md",
-      "sha256": "7167425CCBF54675031AF85EDB8692A8EF7D84726453F8D53210B9D2766D70EF"
+      "sha256": "EDB54EC16EC0F58368CAFDC00F386FC4F947B03F400EB485C09A082A14413BA4"
     },
     {
       "path": "docs/ui-screens/1_lobby.png",
@@ -89,6 +269,10 @@
     {
       "path": "hwatu_image/back.png",
       "sha256": "89D0182F351F5D7951A8E8E76B19A41A1D93D7C9A4E3298DAED1F586CE1E3362"
+    },
+    {
+      "path": "hwatu_image/bomb.png",
+      "sha256": "4F39C7F69961ECDF86580CC37C6C02A9EAD7BDF4CE43958755441D31192D8685"
     },
     {
       "path": "hwatu_image/bonus_1.png",
@@ -259,196 +443,16 @@
       "sha256": "12F781C83AF137268EF9C78D61C3F8B0FDBC4876A0B25BBC96699299AB46315E"
     },
     {
-      "path": "src/GameLogic/GAME_LOGIC.md",
-      "sha256": "11492D1BC0A39ACFC77843898F29FC1E20C36F0C01A46B1CC58E14E6107CFE46"
-    },
-    {
-      "path": "src/GameLogic/README.md",
-      "sha256": "3372CDB0754402F29C296F2D8D0420BD0350CF6B342274CBACDA65388EB2EB96"
-    },
-    {
-      "path": "src/GameLogic/TEST_RESULTS.txt",
-      "sha256": "6859A6C7A3B854013456D58F790DFEED4B40CF593116B2F978F8861E7CCC306B"
-    },
-    {
-      "path": "src/GameLogic/TEST_RESULTS_JDK21.txt",
-      "sha256": "6859A6C7A3B854013456D58F790DFEED4B40CF593116B2F978F8861E7CCC306B"
-    },
-    {
-      "path": "src/GameLogic/TEST_RESULTS_JDK26.txt",
-      "sha256": "6859A6C7A3B854013456D58F790DFEED4B40CF593116B2F978F8861E7CCC306B"
-    },
-    {
-      "path": "src/GameLogic/pom.xml",
-      "sha256": "B16FFDDBBD0B98B5EA1FE3057527BFF842471836BEA5B46030EDA4E68D702E23"
-    },
-    {
-      "path": "src/GameLogic/run-checks.ps1",
-      "sha256": "C92B2F7316782AAAB2408EE2503ED3B1A19AEEE70476D5377FBD86A65A712DD2"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/Card.java",
-      "sha256": "6B423E524CA905E28D71A1FEC819F339A1E05B1BCD6A5F243D950DA288CBE4EC"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/CardMatcher.java",
-      "sha256": "81E0ED40A12602367273149EFD7FDE7732EC5386C4D66F8701B2B4CA4DA9B4B9"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/CardType.java",
-      "sha256": "C5A0C5885BA9BB309B0ED30EF35BBA9BE6E1126E46ACC8A0F115BF929B07DD70"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/DealerSelection.java",
-      "sha256": "806F51AFAC885A23FA3E9AAC97F2B1B0CEB7DFD4C3A4916F7661D533CC99B511"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/DeckManager.java",
-      "sha256": "8640008A17DA78D089836F2D18F87D92B3D28114483A5CE7BE3A512BEB0F8A42"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/GameState.java",
-      "sha256": "58025584BA2D33E11ECBB04421B671D6AFECB5161736346B017946C5ED9105CD"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/GoStopRules.java",
-      "sha256": "AA2A2F76AA7393C32100DDCB3D1E8CB6533607D226E28F71693504B94BC9DD75"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/LogicConsole.java",
-      "sha256": "9FB77642547B7FF891E93ED76B5C484165A1DA32DBDC3ECDB07E1C75F7E79AFF"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/MatchEngine.java",
-      "sha256": "8A965F53FD297D575EA8588319D0576B7EEE3F702A4B66FE99CB957A8745F4F4"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/RoomRules.java",
-      "sha256": "074ECF85E1DFF601CEBF405C9980EC2F9F2060D752EFB831495DA9D5D118C490"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/RoundInitializer.java",
-      "sha256": "7E07087DBAC1098ECC15E8F17371D9B3B0130F35DD074F28772A4F68ED38A57C"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/ScoreCalculator.java",
-      "sha256": "B3F53D1458E5AC58E389F375C021DB23F92CD63194D33080C530CE1968B5838A"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/SettlementCalculator.java",
-      "sha256": "F1AA7A3AEC988041EB33212DCFDCC1E646219EF73A5CDC315AE1AB51F3D69EAA"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/SpecialRules.java",
-      "sha256": "05D258133F7BEC508FC78568261307C6BA6AFE7E99623328569615FA63231AC8"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnEngine.java",
-      "sha256": "908811FE694868253CF68EE8ED5C1CD3906E176E4887D5A7DA0FFABF7BCE371E"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnMatcher.java",
-      "sha256": "8E75B62870833124EB01BBE42AF67E2613EAB8D76D53F5A3B63D3123B17CA771"
-    },
-    {
-      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnState.java",
-      "sha256": "3D8D2820C0A7D77D40BAB5BD39276FF7EB61BFB7EE72A33C9B9CE9F994C42EFE"
-    },
-    {
-      "path": "src/GameLogic/src/test/java/gallaemallae/game/FullGameCheck.java",
-      "sha256": "D9586CFFFB82D999E5EA0665B1BC604D5E4E93E7C487142A7BE4C117E17E7498"
-    },
-    {
-      "path": "src/GameLogic/src/test/java/gallaemallae/game/GameRulesCheck.java",
-      "sha256": "413AAFE4722C0FF5C729426B3C0ECC7FA1477D7D7CB18B4BACD9ADA6D9BF3F6B"
-    },
-    {
-      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step5Check.java",
-      "sha256": "87E2CCCA540B1C6F24709C38C1F862370B99F5D3BAB843C64C700DF152C17B18"
-    },
-    {
-      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step6Check.java",
-      "sha256": "062A32633947E416BDAF0B5C7D803CC4B5C5515B05FF28537D9C3269E7C6CC1C"
-    },
-    {
-      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step7Check.java",
-      "sha256": "D628922DA6E76CBDAD5F65F7361CDBB5EB307D43E81A2BC02C90AE7DDFF3164D"
-    },
-    {
-      "path": "src/GameLogic/검증기록.md",
-      "sha256": "514AB9E19058CED57E43BC139F2A60BE7F527DA29B20ADE0CCA5E11E54074FE5"
-    },
-    {
-      "path": "src/UI/CardCatalog.java",
-      "sha256": "62ADCACF14D10C43705CC42D7ABC6B4B7248A8208E1AC208293E0F2D1717997F"
-    },
-    {
-      "path": "src/UI/CardView.java",
-      "sha256": "81886A760B4276A33A62C2619E3900E97F01D5E8D674C9858C22DFDEAC184A0E"
-    },
-    {
-      "path": "src/UI/ClientMain.java",
-      "sha256": "F96711B1035950C2DB646BB3A0F05F5BA7DBA72F4AA4AB73F1178C51B53FEDA6"
-    },
-    {
-      "path": "src/UI/FeltPanel.java",
-      "sha256": "F4D354A6B90374A58379B57E15E24126120FE478EC9CBCFF5118FDBBAACED855"
-    },
-    {
-      "path": "src/UI/GameClient.java",
-      "sha256": "C7804D6E9A373BB6AEA91E269AE3C8A56F7E6060B42368C5D1AF5281EFA02DA2"
-    },
-    {
-      "path": "src/UI/GamePanel.java",
-      "sha256": "D19C3F381FB99472AECBC3E05446ABA4074F5B0A80B4B5EE806D69B93BEA8CA0"
-    },
-    {
-      "path": "src/UI/Jx.java",
-      "sha256": "A2A356ADD16F99ABB205A73BBC07EB40728ECCD2FA76E3226A755AE5A6D67E91"
-    },
-    {
-      "path": "src/UI/LobbyPanel.java",
-      "sha256": "290BA4F9F813EEBFDE870DFF071540068550F9EA0A10CD802CDBD10BCD4D06F1"
-    },
-    {
-      "path": "src/UI/MainFrame.java",
-      "sha256": "E17A1CB106897FEEA65265F5240ECC9CFF340D98FAAADE7BF30D48A24608CCA2"
-    },
-    {
-      "path": "src/UI/RoomRow.java",
-      "sha256": "61D20A099380E12E288F81DFEE72A7E59A0917B0BDB287613D4DC9002ECF1D8F"
-    },
-    {
-      "path": "src/UI/Session.java",
-      "sha256": "9C16CF972FEE8B9777DA926AEB782E8097F03E04901CE33D8C45A0AB80D4F99D"
-    },
-    {
-      "path": "src/server/GameRoom.java",
-      "sha256": "DBEFA08D6CE824A41E5D0CD2BE5FF745DFBA4BCAC71A637D41F7FDD0C5E1E4B3"
-    },
-    {
-      "path": "src/server/GameUser.java",
-      "sha256": "0FF47B637B3C8D05183A4BE9A9795224CD5922DDFFB71167D8ADFAD8C8E7DE3D"
-    },
-    {
-      "path": "src/server/NETWORK_SERVER.md",
-      "sha256": "3931C86DC3AA4D36D1FD1E9D6157C26A3A110885319A5B9EB341634F31F7BF82"
-    },
-    {
-      "path": "src/server/RoomManager.java",
-      "sha256": "3D8A8D24464B97A50BC9664104B9AAED21037400A0F088444CE673263D4C23BB"
-    },
-    {
-      "path": "src/server/ServerMain.java",
-      "sha256": "25C42CA9BED0942BB20D70D3FB95BFF7AB03FCCB41716CF7FE9095835FC96FE8"
-    },
-    {
-      "path": "src/server/protocol/Message.java",
-      "sha256": "F2FFC27C5A8FAD5AE06AFC04CB72630A7C0A3F0B88606298032DD5924A1D8137"
-    },
-    {
       "path": "ui-demo/index.html",
       "sha256": "E76BFCB3DA5A321E9F1B5C117EB5D6D8A1B61E435F6B3F6A61652E8905AD62C9"
+    },
+    {
+      "path": "README.md",
+      "sha256": "D1630AC2A4B117E1A442D28AD8486E18F647403C59CC04B77729D1EEF3B50448"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "8C1315AED681B8357649A2646244F0E411A4CF4DD7E6F9EFBA5AC046A0FC2123"
     }
   ]
 }

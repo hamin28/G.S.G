@@ -9,6 +9,9 @@ public final class CardCatalog {
 
     public static final String DIR = "/resource/hwatu_image/";
     public static final String BACK = DIR + "back.png";
+    
+    public static final int BOMB_ID = -2;
+    public static final String BOMB = DIR + "bomb.png";
 
     private static final String[] MONTHS = {
         "january", "february", "march", "april", "may", "june",
@@ -21,6 +24,7 @@ public final class CardCatalog {
         }
         if (cardId == 49) return DIR + "bonus_1.png";
         if (cardId == 50) return DIR + "bonus_2.png";
+        if (cardId == BOMB_ID) return BOMB;
         return BACK;   // 모르는 ID는 뒷면으로 표시
     }
 }

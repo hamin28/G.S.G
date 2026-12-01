@@ -1,0 +1,107 @@
+PASS: 48 monthly card classifications and 2 service cards
+PASS: 500 deals, 50 distinct IDs, and 0/1/2 initial service captures
+PASS: 4 matching cases (0/1/2/3 cards)
+PASS: turn choices, ppeok, ttadak + sweep, jjok + sweep
+PASS: normal and fixed settlement, both balance caps
+PASS: round state, legal choices, card conservation and turn changes
+PASS: dealer offer, collision, ranking, tie and stale draw
+PASS: hand/floor tongtong, void and redeal with original dealer
+PASS: two-player turns, private hands and request versions (seed 1)
+PASS: 광·띠·고도리·국진·피 점수 및 고 재선택
+PASS: 박·배율 누적·고정금·지급 상한
+PASS: 서비스패·요청 검증·30초·중복 종료
+PASS: 매칭 선택·뻑/자뻑·3뻑·쪽·따닥·쓸·흔들기·폭탄 기회
+PASS: 고 기준점·국진 선택·마지막 턴 자동정산·나가리
+PASS: 준비·선결정 충돌·기권·새 상대 대기
+PASS: 서비스·폭탄 누적·선택 중 기권·역고·파산 경계 조건
+PASS: 무작위 완주 종료 분포 {NORMAL=1855, TONGTONG=55, THREE_PPEOK=6, DRAW=83, VOID=1}
+PASS: 최종 게임 로직 49413개 검증, 무작위 완주 2000판
+PASS: 저장소 카드 50장과 뒷면 이미지 로딩·ID 대응
+클라이언트 접속: player-9b5d9e89-10d8-4e00-928b-fb40c5237b26
+클라이언트 접속: player-b1d00700-be39-4547-b1f9-4ef7a307db24
+클라이언트 접속: player-70ab685d-1413-43cb-944d-023d5ab946f8
+클라이언트 접속: player-c6da1407-60ca-4cae-bcff-0b9367cce7db
+클라이언트 접속: player-46565684-2572-43ed-9b9e-9d2f2499b87b
+클라이언트 접속: player-1adaf2a2-9ad3-4e79-8a8e-4a70fd3dbc65
+클라이언트 접속: player-9091d373-e2aa-43ef-9c21-4ddf17da19d8
+클라이언트 접속: player-8754f352-07b8-45a1-a063-54c5d55ca4a5
+클라이언트 접속: player-07ce30c5-9825-4d9e-a649-85c29d7af209
+클라이언트 접속: player-f9cdb562-d1dd-4ce7-b706-85e1cd6818d2
+클라이언트 접속: player-f46feaf9-6eb0-4276-bb23-05e7ee58d245
+클라이언트 접속: player-a1864bce-b304-4135-a85b-c101e1b1e173
+클라이언트 접속: player-3fcb559d-094c-4cd1-9e29-6646c42535e5
+클라이언트 접속: player-2aae3e93-41cc-418d-ab98-5f9b72516af8
+클라이언트 접속: player-d93b992e-8d9f-4b34-9ac5-08cda926f2ca
+클라이언트 접속: player-eb759e7a-e57c-44bd-baa1-8010c91a61e8
+클라이언트 접속: player-5a6c80e5-0df5-47fa-8063-1e63c6ccac35
+클라이언트 접속: player-5cf5458b-a019-4f34-91e2-4ca504abb5b2
+클라이언트 접속: player-72bca054-4c67-47b1-aff8-45f18ed5cd46
+클라이언트 접속: player-62191a6b-11b1-4d9f-a013-e353b1280889
+클라이언트 접속: player-9dee2a31-5b87-4455-b20c-358c6532f0d1
+클라이언트 접속: player-242aec06-61d7-4b60-bbaa-08fa5bee204d
+클라이언트 접속: player-8f333ab6-9828-4f4e-b04b-1a2a63abcc51
+클라이언트 접속: player-2170b77c-a5b1-4451-8933-0687799b145d
+클라이언트 접속: player-fad903c1-d79c-40bf-9ddd-6a98c2ae976f
+클라이언트 접속: player-b7d1161b-893b-42aa-8ac1-69bba649cfbe
+클라이언트 접속: player-c2b6f363-f68f-46d3-bf59-76569278d45d
+클라이언트 접속: player-2a870b17-4c9e-480c-8a7e-bb5e182b33e2
+클라이언트 접속: player-dcccca06-be60-401d-9698-727429614eda
+클라이언트 접속: player-85acd10f-d49f-49b1-97d9-01d8b24e51d5
+클라이언트 접속: player-451e8ee6-ccff-40b1-a50a-727866e5813d
+클라이언트 접속: player-fa559445-e8e4-4ec5-a015-a7b9c4a57318
+클라이언트 접속: player-6b73e8b6-80b1-4d45-9369-8d04862c3b16
+클라이언트 접속: player-f0eb5d16-3669-4358-a0fa-f1a4dc3af929
+클라이언트 접속: player-ec5aa0d6-630f-405d-91b6-ce74ff02c6c8
+클라이언트 접속: player-8f3490e9-4647-4be2-8b99-0e1c1739360c
+클라이언트 접속: player-7981bb8d-bef2-4f6f-8519-15e37bf84d4a
+클라이언트 접속: player-49588cfd-9c8b-4d0f-8eca-3443bea7e42e
+클라이언트 접속: player-f276749a-6fff-4464-a4d2-bd2e676dee38
+클라이언트 접속: player-d7e90f17-34e1-408e-9f5e-e7d15986555c
+클라이언트 접속: player-c80c8ca4-e53a-4304-af21-0924651be65c
+클라이언트 접속: player-5add73c1-2061-41d0-9221-59bf8981734b
+클라이언트 접속: player-150f8650-4458-4d5d-a16b-5eceae261aaf
+클라이언트 접속: player-ed6c6ff3-1b07-4c53-b70b-b9ea054a1017
+클라이언트 접속: player-8f7555a1-b38d-4323-8417-629bf1d7360b
+클라이언트 접속: player-d62d1fa0-70f5-4ebc-b00d-47e8b78966b7
+클라이언트 접속: player-91533877-7bd9-46ea-b05c-3a9b246b5d8d
+클라이언트 접속: player-e4db4efe-672a-4542-a755-b793b4a02c89
+클라이언트 접속: player-efa75463-374c-4197-9618-1dedfdfb8bac
+클라이언트 접속: player-ef797f1c-f213-42c5-84a6-8c6bf4fa47f5
+클라이언트 접속: player-a2446e91-f1ad-47ac-8ed2-3238933982a7
+클라이언트 접속: player-68560ce4-16a2-4364-b1eb-a05976d750b3
+클라이언트 접속: player-b1c1abb3-26ec-4890-aa4f-d47c8a7611a0
+클라이언트 접속: player-d3e03de5-128a-4c23-a8cd-066465fbfb24
+클라이언트 접속: player-fd8df9bd-02bf-4c7d-9b1d-a731c3825016
+클라이언트 접속: player-8e5ea95a-05a9-4e9e-a295-08d255086a37
+클라이언트 접속: player-62e58a73-232a-4994-95c9-28c724ae5b48
+클라이언트 접속: player-06a780ad-0d32-4bf1-b8e4-39945b1be477
+클라이언트 접속: player-36a950ee-b87a-4472-b51a-62b3cd66c34c
+클라이언트 접속: player-f7a98dfb-dfca-4c15-8931-ea29039dfd54
+클라이언트 접속: player-69d034ff-c1df-4ad9-9131-95c452c4ac82
+클라이언트 접속: player-33cbbf8f-7229-4415-ba84-cb41859144d0
+클라이언트 접속: player-7b80e068-2b46-4c47-902f-2669dbd02e9e
+클라이언트 접속: player-90e3ada8-420e-4c08-a901-905db019e642
+클라이언트 접속: player-d832277f-dbbc-4264-8414-8e1b72153cc9
+클라이언트 접속: player-4bd42a53-e7c8-4b08-9529-010e63252ad0
+클라이언트 접속: player-e2742cf4-e20f-42d8-b49f-86b3208bf794
+클라이언트 접속: player-c2da7ee1-12da-4f32-b3c9-38aa9441408d
+클라이언트 접속: player-09f86fda-21de-4b5e-93e6-a27efa6f6df2
+클라이언트 접속: player-00234de3-ac13-4cb1-975d-e1683d7569ca
+클라이언트 접속: player-5859eaca-2604-4aab-8e2f-1099f5d144c7
+클라이언트 접속: player-95d7b49a-419d-4e35-b40a-f88130ed6d86
+클라이언트 접속: player-caa0ae46-1d84-41be-b3bd-7aab986917c3
+클라이언트 접속: player-982749cc-8466-4fc9-bf4a-0093ef8d826f
+클라이언트 접속: player-4c02df24-015f-4a8e-8406-a5899804cbed
+클라이언트 접속: player-5c7d27b0-122a-4c8e-b16f-4deb504a7bf6
+클라이언트 접속: player-13b7abdc-93ee-4572-857e-8aee236996be
+클라이언트 접속: player-80825de5-ad47-48c7-9df8-4e17e3f52c97
+클라이언트 접속: player-092ab98e-dba7-4841-80fa-3d4f51a21b6c
+클라이언트 접속: player-2f04a1d8-cf7c-4918-ad46-a98fb533dc40
+클라이언트 접속: player-e1211d08-7c16-49df-b766-c36b8211af5f
+클라이언트 접속: player-846eb032-a0d8-4f0e-acb3-635e67f97256
+클라이언트 접속: player-29853e63-b59d-4c15-a191-4cf5bd0e080d
+클라이언트 접속: player-39669638-9845-4068-baba-af0eaab5016d
+PASS: 원본 서버 100ms 예약 작업 + 가상 시각 30초 전진으로 무료 퇴장/기권 정산
+PASS: 원본 서버 실제 TCP 80판 종료 {NORMAL=79, TONGTONG=1}
+PASS: 전송한 행동 [BOMB, DECK_ONLY, GO, GUKJIN_PI, PLAY, SELECT, SERVICE, SHAKE, STOP], 도달 상태 [GO_STOP, GUKJIN, HAND_CHOICE, PLAY, STOCK_CHOICE]
+PASS: 개인별 패·상태 일치·정산·다음 판·잘못된 차례·시간 초과 (9859 checks)
