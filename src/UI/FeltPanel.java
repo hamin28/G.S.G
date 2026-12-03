@@ -11,6 +11,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -131,10 +132,13 @@ public class FeltPanel extends JPanel {
     }
 
     // 내 손패: 카드 ID 목록으로 다시 그림. clickable이 true일 때만 클릭하면 내기(onCardClick) 실행
-    public void setHand(List<Integer> ids, boolean clickable) {
+    public void setHand(List<Integer> ids, boolean clickable, Function<Integer, CardView.Guide> guideFn) {
         hand.removeAll();
         for (int id : ids) {
             CardView card = new CardView(CardCatalog.pathOf(id));
+            
+            card.setGuide(guideFn.apply(id));
+            
             if (clickable) {
                 final int cardId = id;
                 card.setOnClick(() -> {
@@ -167,7 +171,7 @@ public class FeltPanel extends JPanel {
     // 방에 새로 들어갔을 때 화면을 비움
     public void clearTable() {
         setOpponentHandCount(0);
-        setHand(java.util.Collections.<Integer>emptyList(), false);
+        setHand(java.util.Collections.<Integer>emptyList(), false,  id -> CardView.Guide.NONE);
         setFloor(java.util.Collections.<Integer>emptyList());
         OtherUserName.setText("상대: ---  점수 0  고 0");
         myInfo.setText("나: ---  점수 0  고 0");

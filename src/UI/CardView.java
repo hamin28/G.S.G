@@ -23,6 +23,14 @@ public class CardView extends JComponent {
     private BufferedImage image;   // 카드 앞면 이미지
     private boolean hover;         // 마우스가 카드 위에 있는지
     private Runnable onClick;      // 클릭됐을 때 실행할 동작 (없으면 null)
+    
+ // TODO 1-1: 가이드 상태를 나타내는 enum을 만든다. (값 3개: 표시 없음 / 금색 / 회색)
+//  힌트: public enum Guide { ... }
+    public enum Guide { NONE, GOLD, SILVER } ;
+
+//TODO 1-2: 현재 가이드 상태를 저장할 필드를 만든다. (기본값: 표시 없음)
+    private Guide guide = Guide.NONE;
+
 
     // [8-7] 같은 이미지를 카드마다 다시 읽지 않도록 경로별로 한 번만 읽어 보관한다.
     //       원본이 2151x3505라서 그대로 읽으면 장당 약 30MB가 되므로,
@@ -139,10 +147,22 @@ public class CardView extends JComponent {
             }
         }
     }
-
+  //TODO 1-3: setGuide(Guide g) 메서드를 만든다.
+//  - 값이 바뀐 경우에만 필드를 갱신하고 repaint() 호출
+//  (같은 값이면 불필요한 repaint를 피하기 위함)
+    public void setGuide(Guide g) {
+    	if (guide != g)
+    	{
+    		guide = g;
+    		repaint();
+    	}
+    }
+    
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
+        
+        int y = hover ?  0 : 8;
         // [6-1] 이미지를 못 읽었을 때: 회색 사각형 + "?" 로 확인용 표시
         if (image == null)
         {
@@ -155,16 +175,30 @@ public class CardView extends JComponent {
         else {
             g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-            int y;
-            if (hover)
-            {
-                y = 0; // 올라감 상태
-            }
-            else
-            {
-                y = 8; // 기본 상태
-            }
             g2.drawImage(image, 0, y, getWidth(), getHeight() - 8, null);
+        }
+        
+     // TODO 1-4: 가이드가 "표시 없음"이면 아무것도 그리지 않고 끝낸다.
+        if(guide == Guide.NONE) {
+        	return;
+        }
+        else
+        {
+        	 // TODO 1-5: Graphics2D를 복사(g.create())하고 안티앨리어싱을 켠다.
+            //           힌트: RenderingHints.KEY_ANTIALIASING
+        		Graphics2D gg = (Graphics2D) g.create();
+        		gg.translate(0, y);
+        		gg.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            // TODO 1-6: 삼각형 한 변의 길이 s를 정한다. (카드 크기의 약 1/4)
+        		int s = getWidth() / 4;
+            // TODO 1-7: 가이드 색을 고른다. (금색 / 회색)
+        		gg.setColor(guide == Guide.GOLD ? new Color(255, 200, 40) : new Color(150, 150, 150));
+            // TODO 1-8: 왼쪽 위 직각삼각형을 채운다.
+            //           꼭짓점: (0,0), (s,0), (0,s)
+            //           힌트: fillPolygon(int[] x, int[] y, 3)
+        		gg.fillPolygon(new int[]{0, s, 0},new int[]{0, 0, s}, 3);
+            // TODO 1-11: 복사한 Graphics2D를 dispose() 한다.
+        		gg.dispose();
         }
     }
 }

@@ -271,7 +271,7 @@ public class GamePanel extends JPanel {
         for (int i = 0; i < bombs; i++) handIds.add(CardCatalog.BOMB_ID);
 
         // 내 손패는 "내 차례의 PLAY 단계"에서만 클릭해서 낼 수 있음
-        felt.setHand(handIds, myTurn && "PLAY".equals(phase));
+        felt.setHand(handIds, myTurn && "PLAY".equals(phase), this::guideOf);
         felt.setFloor(floorIds);
         felt.setOpponentHandCount(Jx.num(b, "opponentHandCount", 0));
         felt.setReadyButton(false, false, "준비");
@@ -375,6 +375,47 @@ public class GamePanel extends JPanel {
         return countMonth("ownHand", m) == 3 && countMonth("floor", m) == 1;
     }
 
+    // TODO 2-2: guideOf(int cardId) 메서드를 만든다. 반환형은 CardView.Guide
+    private CardView.Guide guideOf(int cardId)
+    {
+    	// TODO 2-2a: 서비스패(49,50)·폭탄패(BOMB_ID)는 가이드 대상이 아니다 → 표시 없음 반환
+    	if (cardId == 49 || cardId == 50 || cardId == -2)
+    	{
+    		return CardView.Guide.NONE;
+    	}
+        // TODO 2-2b: 이 카드의 월을 구한다.
+    	int m = (cardId - 1) / 4 ; //cardID 가 1, 2, 3, 4면 몫이므로 0 반환 -> 1월 도출 
+        // TODO 2-2c: 바닥패 중 같은 월의 개수(onFloor)를 센다. 0이면 표시 없음 반환
+    	int onFloor = countMonth("floor", m);
+    	if (onFloor == 0)
+    	{
+    		return CardView.Guide.NONE;
+    	}
+        // TODO 2-2d: 내 손패 중 같은 월의 개수(inHand)를 센다.
+    	int inHand = countMonth("ownHand", m);
+        // TODO 2-2e: 양쪽 획득패 중 같은 월의 개수(captured)를 센다.
+        //            (내 획득패 + 상대 획득패, 둘 다 공개 정보)
+    	int captured = countMonth("ownCaptures", m) + countMonth("opponentCaptures", m);
+        // TODO 2-2f: 아직 획득되지 않은 같은 월의 수 remain = 4 - captured
+    	int remain = 4 - captured;
+        // TODO 2-2g: 회색 조건 판단
+        //            remain == 2 이고, 바닥 1장 + 내 손패 1장일 때만 회색
+        //            그 외에 바닥에 같은 월이 있으면 금색
+    	if (remain == 2) {
+    		if (inHand == 1 && onFloor == 1)
+    		{
+    			return CardView.Guide.SILVER;
+    		}
+    		else 
+    		{
+    			return CardView.Guide.GOLD;
+    		}
+    	}
+    	return CardView.Guide.GOLD;
+    }
+    
+    
+    
     // [8-8] GAME_ACTION: 최신 상태의 gameId, roundNumber(또는 roundId), version을 그대로 붙여 보낸다.
     //       행동 종류(action): PLAY, SELECT, GO, STOP, GUKJIN_PI, GUKJIN_ANIMAL ... (cardId는 필요한 것만)
     private void sendAction(String action, Integer cardId) {
