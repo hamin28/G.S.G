@@ -273,6 +273,8 @@ public class GamePanel extends JPanel {
         // 내 손패는 "내 차례의 PLAY 단계"에서만 클릭해서 낼 수 있음
         felt.setHand(handIds, myTurn && "PLAY".equals(phase), this::guideOf);
         felt.setFloor(floorIds);
+        felt.setStock(stock);
+        
         felt.setOpponentHandCount(Jx.num(b, "opponentHandCount", 0));
         felt.setReadyButton(false, false, "준비");
 

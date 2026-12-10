@@ -27,7 +27,7 @@ public class FeltPanel extends JPanel {
     private final JPanel Koikoi = new JPanel(new BorderLayout());   // 바닥패 영역
     private final JLabel statusLabel = new JLabel("바닥패");
     private final JButton btnReady = new JButton("준비");
-    private final JPanel floor = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 6));         // 바닥패 카드들
+    private final FloorPane floor = new FloorPane();         // 바닥패 카드들
     private final JPanel User = new JPanel();            // 내 영역
     private final JLabel myInfo = new JLabel("나: ---  점수 0  고 0");
     private final JPanel hand = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));            // 내 손패
@@ -160,12 +160,12 @@ public class FeltPanel extends JPanel {
 
     // 바닥패: 카드 ID 목록으로 다시 그림
     public void setFloor(List<Integer> ids) {
-        floor.removeAll();
-        for (int id : ids) {
-            floor.add(new CardView(CardCatalog.pathOf(id)));
-        }
-        floor.revalidate();
-        floor.repaint();
+        floor.setCards(ids);
+    }
+
+    // 바로 아래에 새로 추가
+    public void setStock(int n) {
+        floor.setStock(n);
     }
 
     // 방에 새로 들어갔을 때 화면을 비움
