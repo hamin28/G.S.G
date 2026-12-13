@@ -31,6 +31,8 @@ public class FeltPanel extends JPanel {
     private final JPanel User = new JPanel();            // 내 영역
     private final JLabel myInfo = new JLabel("나: ---  점수 0  고 0");
     private final JPanel hand = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));            // 내 손패
+    private final CapturePane oppCaptures = new CapturePane();   // [10-8] 상대가 먹은 패 (광 / 열끗·띠 / 피)
+    private final CapturePane myCaptures = new CapturePane();    // [10-8] 내가 먹은 패
 
     private Consumer<Integer> onCardClick;               // 손패 카드를 클릭했을 때 (카드 ID)
     private Runnable onReady;                            // 준비 버튼을 눌렀을 때
@@ -44,7 +46,8 @@ public class FeltPanel extends JPanel {
         OtherUser.setOpaque(false);
         OtherUser.setLayout(new BorderLayout());
         add(OtherUser, BorderLayout.NORTH);
-        OtherUser.setPreferredSize(new Dimension(0, 175));
+        //       [10-9] 상대 손패 뒷면을 작게(50x81) 줄이고, 아래에 상대 획득패 줄(88)을 추가 -> 높이 205
+        OtherUser.setPreferredSize(new Dimension(0, 205));
 
         OtherUserName.setForeground(Color.WHITE);
         OtherUserName.setFont(new Font("맑은 고딕", Font.BOLD, 14));
@@ -54,6 +57,7 @@ public class FeltPanel extends JPanel {
 
         otherHand.setOpaque(false);
         OtherUser.add(otherHand, BorderLayout.CENTER);
+        OtherUser.add(oppCaptures, BorderLayout.SOUTH);
 
         // [5-3] CENTER: 바닥패 영역 (투명 패널, 손패에서 낸 카드가 이곳에 놓임)
         //       [8-5] 위쪽 줄: 안내 문구 + 준비 버튼 / 아래: 바닥패 카드들
@@ -80,12 +84,17 @@ public class FeltPanel extends JPanel {
         //   [8-7] 손패 위에 내 정보(점수/고) 한 줄을 추가 -> 높이 190
         User.setOpaque(false);
         User.setLayout(new BorderLayout());
-        User.setPreferredSize(new Dimension(0, 190));
+        //   [10-9] 손패 위쪽에 내 획득패 줄(88)을 추가 -> 높이 280 (위에서부터 획득패 / 내 정보 / 손패)
+        User.setPreferredSize(new Dimension(0, 280));
 
         myInfo.setForeground(Color.WHITE);
         myInfo.setFont(new Font("맑은 고딕", Font.BOLD, 14));
         myInfo.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 10, 4, 0));
-        User.add(myInfo, BorderLayout.NORTH);
+        JPanel myTop = new JPanel(new BorderLayout());
+        myTop.setOpaque(false);
+        myTop.add(myCaptures, BorderLayout.CENTER);
+        myTop.add(myInfo, BorderLayout.SOUTH);
+        User.add(myTop, BorderLayout.NORTH);
 
         hand.setOpaque(false);
         User.add(hand, BorderLayout.CENTER);
@@ -125,7 +134,9 @@ public class FeltPanel extends JPanel {
     public void setOpponentHandCount(int n) {
         otherHand.removeAll();
         for (int i = 0; i < n; i++) {
-            otherHand.add(new CardView(CardCatalog.BACK));
+            CardView back = new CardView(CardCatalog.BACK);
+            back.setPreferredSize(new Dimension(50, 81));   // [10-9] 획득패 줄이 들어갈 자리를 만들려고 작게 표시
+            otherHand.add(back);
         }
         otherHand.revalidate();
         otherHand.repaint();
@@ -168,11 +179,23 @@ public class FeltPanel extends JPanel {
         floor.setStock(n);
     }
 
+    // [10-10] 획득패: 카드 ID 목록을 넘기면 3구역으로 나눠 그림
+    public void setMyCaptures(List<Integer> ids) {
+        myCaptures.setCards(ids);
+    }
+
+    public void setOpponentCaptures(List<Integer> ids) {
+        oppCaptures.setCards(ids);
+    }
+
     // 방에 새로 들어갔을 때 화면을 비움
     public void clearTable() {
         setOpponentHandCount(0);
         setHand(java.util.Collections.<Integer>emptyList(), false,  id -> CardView.Guide.NONE);
         setFloor(java.util.Collections.<Integer>emptyList());
+        setStock(0);
+        setMyCaptures(java.util.Collections.<Integer>emptyList());
+        setOpponentCaptures(java.util.Collections.<Integer>emptyList());
         OtherUserName.setText("상대: ---  점수 0  고 0");
         myInfo.setText("나: ---  점수 0  고 0");
     }

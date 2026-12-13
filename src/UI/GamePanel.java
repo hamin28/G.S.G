@@ -274,6 +274,8 @@ public class GamePanel extends JPanel {
         felt.setHand(handIds, myTurn && "PLAY".equals(phase), this::guideOf);
         felt.setFloor(floorIds);
         felt.setStock(stock);
+        felt.setMyCaptures(idList(Jx.arr(b, "ownCaptures")));
+        felt.setOpponentCaptures(idList(Jx.arr(b, "opponentCaptures")));
         
         felt.setOpponentHandCount(Jx.num(b, "opponentHandCount", 0));
         felt.setReadyButton(false, false, "준비");
