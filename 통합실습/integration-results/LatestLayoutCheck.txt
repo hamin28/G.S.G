@@ -1,0 +1,1 @@
+LAYOUT PASS: all 50 cards, both gukjin states, effective pi, gold/silver/none guides, stock/deck layers, floor bounds; 417 checks

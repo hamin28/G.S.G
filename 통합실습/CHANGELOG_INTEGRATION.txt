@@ -1,0 +1,17 @@
+2026-12-14 latest integration
+Team main: 00c41014f9020a0d1b037ee486bca6113d1d6aaf
+
+New upstream UI: CapturePane, FloorPane, CardView guides, FeltPanel layout, GamePanel guide wiring.
+Preserved integration: chat, nickname, countdown, dealer face-up, reconnect + settled balance.
+Compatibility fixes: server gukjinPi -> capture category and effective pi; grouped capture spacing; horizontal hand scroll.
+Game logic: byte-identical to latest upstream.
+
+Integration-modified upstream files:
+src/UI/CapturePane.java
+src/UI/FeltPanel.java
+src/UI/GameClient.java
+src/UI/GamePanel.java
+src/UI/MainFrame.java
+src/UI/Session.java
+src/server/GameUser.java
+src/server/RoomManager.java

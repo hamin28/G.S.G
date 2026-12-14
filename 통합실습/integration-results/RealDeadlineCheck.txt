@@ -1,0 +1,5 @@
+클라이언트 접속: player-a0976a3a-5887-4eb9-ae4d-daedba35951a
+클라이언트 접속: player-f87c4148-c468-49ab-93f7-c471eed81262
+클라이언트 접속: player-4661a423-8ba2-4310-a8e5-a5f915ddde84
+클라이언트 접속: player-62a39e4f-47cb-41e0-96d0-c7fe08b43a4c
+REAL DEADLINE PASS: actual elapsed 31507ms; postdeal forfeit=100000; predeal expired player leaves free, other waits; both balances=1000000

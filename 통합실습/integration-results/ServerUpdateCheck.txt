@@ -1,0 +1,4 @@
+클라이언트 접속: player-ec75b045-5282-4ca2-9786-2358cc85feea
+클라이언트 접속: player-09255733-5b4d-4031-ae4c-9858f509e4b5
+클라이언트 접속: player-44227765-25c9-4cb3-ad62-e1d70129b684
+PASS: nickname change, same-name repeat, duplicate rejection, old-name reuse, room update, chat text/message, sender+peer delivery, room isolation, validation; 18 checks

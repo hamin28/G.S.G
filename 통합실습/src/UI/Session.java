@@ -10,6 +10,7 @@ public class Session {
 	public String nickname = "플레이어";
 	public long balance = 0; // 보유금 (서버 기준)
 	public String roomId; // 지금 들어가 있는 방 (없으면 null)
+	public String resumeToken; // 같은 서버에 재접속할 때 정산된 잔액을 복구하는 비공개 키
 
 	// 1000000 -> "1,000,000원"
 	public static String won(long v) {

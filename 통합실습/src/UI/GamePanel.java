@@ -31,7 +31,11 @@ public class GamePanel extends JPanel {
 
     // [8-10] 서버에 채팅(CHAT / CHAT_MESSAGE)이 구현되면 true로 바꿈.
     //        false이면 7단계처럼 내 화면에만 "나 : 내용"을 보여 줌.
-    private static final boolean CHAT_SERVER_READY = false;
+    private static final boolean CHAT_SERVER_READY = true;
+    private long deadlineNanos;
+    private String timeOwner = "";
+    private JLabel promptTime;
+    private final javax.swing.Timer countdown = new javax.swing.Timer(200, e -> updateClock());
 
     private final GameClient client;
     private final Session session;
@@ -99,6 +103,7 @@ public class GamePanel extends JPanel {
 
     // [8-5] 방에 들어갔을 때 화면을 초기 상태로 되돌림 (로비가 부름)
     public void enterRoom(String newRoomId) {
+        stopClock();
         closePrompt();
         roomId = newRoomId;
         session.roomId = newRoomId;
@@ -125,6 +130,7 @@ public class GamePanel extends JPanel {
     // 방 정보를 비우고 로비로 돌아감. 두 번 불려도 한 번만 동작
     private void doLeave() {
         if (roomId == null) return;
+        stopClock();
         closePrompt();
         roomId = null;
         session.roomId = null;
@@ -141,6 +147,7 @@ public class GamePanel extends JPanel {
         if (roomId == null || (id != null && !id.equals(roomId))) return;   // 내가 있는 방의 이야기만
 
         String status = Jx.str(b, "status");
+        if (!"PLAYING".equals(status) && !"DEALER_SELECTION".equals(status)) stopClock();
         JsonArray players = Jx.arr(b, "players");
         boolean opponentReady = false;
         boolean hasOpponent = false;
@@ -203,11 +210,13 @@ public class GamePanel extends JPanel {
     public void onDealerSelection(JsonObject b) {
         if (roomId == null) return;
         closePrompt();
+        startClock(b, "선 선택");
         inGame = false;
         felt.setReadyButton(false, false, "준비");
 
         JsonArray choices = Jx.arr(b, "choices");
         if (choices.size() == 0) {
+            stopClock();
             felt.setStatusText("상대의 선택을 기다리는 중...");
             return;
         }
@@ -219,7 +228,7 @@ public class GamePanel extends JPanel {
         JPanel cards = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 8));
         for (JsonElement c : choices) {
             final int cardId = Jx.cardId(c);
-            CardView cv = new CardView(CardCatalog.BACK);
+            CardView cv = new CardView(CardCatalog.pathOf(cardId));
             cv.setOnClick(() -> selectDealer(selectionId, drawNumber, cardId));
             cards.add(cv);
         }
@@ -239,7 +248,7 @@ public class GamePanel extends JPanel {
                 return;
             }
             String result = Jx.str(Jx.body(resp), "choiceResult");
-            if ("WAITING".equals(result)) felt.setStatusText("상대의 선택을 기다리는 중...");
+            if ("WAITING".equals(result)) { stopClock(); felt.setStatusText("상대의 선택을 기다리는 중..."); }
             else if ("RESELECT".equals(result)) felt.setStatusText("상대와 같은 카드입니다. 다시 고르세요.");
             else if ("REDRAW".equals(result)) felt.setStatusText("다시 뽑습니다...");
             else if ("DECIDED".equals(result)) felt.setStatusText("선이 정해졌습니다. 곧 시작합니다...");
@@ -260,6 +269,8 @@ public class GamePanel extends JPanel {
         String phase = Jx.str(b, "phase");
         String current = Jx.str(b, "currentPlayerId");
         boolean myTurn = session.playerId != null && session.playerId.equals(current);
+        startClock(b, myTurn ? "내 차례" : "상대 차례");
+        felt.setCaptures(idList(Jx.arr(b, "ownCaptures")), idList(Jx.arr(b, "opponentCaptures")), Jx.bool(b, "gukjinPi", false));
 
         List<Integer> handIds = idList(Jx.arr(b, "ownHand"));
         List<Integer> floorIds = idList(Jx.arr(b, "floor"));
@@ -271,8 +282,10 @@ public class GamePanel extends JPanel {
         for (int i = 0; i < bombs; i++) handIds.add(CardCatalog.BOMB_ID);
 
         // 내 손패는 "내 차례의 PLAY 단계"에서만 클릭해서 낼 수 있음
-        felt.setHand(handIds, myTurn && "PLAY".equals(phase));
+        felt.setHand(handIds, myTurn && "PLAY".equals(phase), this::guideOf);
         felt.setFloor(floorIds);
+        felt.setStock(stock);
+        
         felt.setOpponentHandCount(Jx.num(b, "opponentHandCount", 0));
         felt.setReadyButton(false, false, "준비");
 
@@ -375,6 +388,47 @@ public class GamePanel extends JPanel {
         return countMonth("ownHand", m) == 3 && countMonth("floor", m) == 1;
     }
 
+    // TODO 2-2: guideOf(int cardId) 메서드를 만든다. 반환형은 CardView.Guide
+    private CardView.Guide guideOf(int cardId)
+    {
+    	// TODO 2-2a: 서비스패(49,50)·폭탄패(BOMB_ID)는 가이드 대상이 아니다 → 표시 없음 반환
+    	if (cardId == 49 || cardId == 50 || cardId == -2)
+    	{
+    		return CardView.Guide.NONE;
+    	}
+        // TODO 2-2b: 이 카드의 월을 구한다.
+    	int m = (cardId - 1) / 4 ; //cardID 가 1, 2, 3, 4면 몫이므로 0 반환 -> 1월 도출 
+        // TODO 2-2c: 바닥패 중 같은 월의 개수(onFloor)를 센다. 0이면 표시 없음 반환
+    	int onFloor = countMonth("floor", m);
+    	if (onFloor == 0)
+    	{
+    		return CardView.Guide.NONE;
+    	}
+        // TODO 2-2d: 내 손패 중 같은 월의 개수(inHand)를 센다.
+    	int inHand = countMonth("ownHand", m);
+        // TODO 2-2e: 양쪽 획득패 중 같은 월의 개수(captured)를 센다.
+        //            (내 획득패 + 상대 획득패, 둘 다 공개 정보)
+    	int captured = countMonth("ownCaptures", m) + countMonth("opponentCaptures", m);
+        // TODO 2-2f: 아직 획득되지 않은 같은 월의 수 remain = 4 - captured
+    	int remain = 4 - captured;
+        // TODO 2-2g: 회색 조건 판단
+        //            remain == 2 이고, 바닥 1장 + 내 손패 1장일 때만 회색
+        //            그 외에 바닥에 같은 월이 있으면 금색
+    	if (remain == 2) {
+    		if (inHand == 1 && onFloor == 1)
+    		{
+    			return CardView.Guide.SILVER;
+    		}
+    		else 
+    		{
+    			return CardView.Guide.GOLD;
+    		}
+    	}
+    	return CardView.Guide.GOLD;
+    }
+    
+    
+    
     // [8-8] GAME_ACTION: 최신 상태의 gameId, roundNumber(또는 roundId), version을 그대로 붙여 보낸다.
     //       행동 종류(action): PLAY, SELECT, GO, STOP, GUKJIN_PI, GUKJIN_ANIMAL ... (cardId는 필요한 것만)
     private void sendAction(String action, Integer cardId) {
@@ -442,6 +496,7 @@ public class GamePanel extends JPanel {
 
     public void onGameOver(JsonObject b) {
         if (roomId == null) return;
+        stopClock();
         closePrompt();
         inGame = false;
         lastState = null;
@@ -532,6 +587,9 @@ public class GamePanel extends JPanel {
         // [7-4] 앞뒤 공백을 제거하고, 비어 있으면 전송하지 않음
         String text = input.getText().trim();
         if (text.isEmpty()) return;
+        if (text.codePointCount(0, text.length()) > 200) {
+            area.append("[전송 실패] 채팅은 200자 이내로 입력하세요.\n"); return;
+        }
         if (CHAT_SERVER_READY) {
             // [8-10] 서버 채팅이 구현된 경우: CHAT 요청만 보내고, 목록 표시는 돌아오는 CHAT_MESSAGE로 함
             JsonObject payload = new JsonObject();
@@ -558,6 +616,7 @@ public class GamePanel extends JPanel {
 
     // 지금 떠 있는 선택 창을 닫음 (새 상태가 오면 이전 선택 창은 의미가 없어지므로)
     private void closePrompt() {
+        promptTime = null;
         if (prompt != null) {
             prompt.dispose();
             prompt = null;
@@ -569,7 +628,8 @@ public class GamePanel extends JPanel {
     //       X와 Esc로는 닫히지 않고 버튼으로만 선택 (7-3과 동일).
     private void showPrompt(String title, String message, String[] options, IntConsumer onChoose) {
         closePrompt();
-        final JOptionPane pane = new JOptionPane(message, JOptionPane.QUESTION_MESSAGE,
+        promptTime = new JLabel(clockText());
+        final JOptionPane pane = new JOptionPane(new Object[]{message, promptTime}, JOptionPane.QUESTION_MESSAGE,
                 JOptionPane.DEFAULT_OPTION, null, options, options[0]);
         final JDialog dialog = pane.createDialog(this, title);
         dialog.setModal(false);
@@ -600,11 +660,45 @@ public class GamePanel extends JPanel {
         dialog.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
         JLabel label = new JLabel(message, JLabel.CENTER);
         label.setBorder(BorderFactory.createEmptyBorder(12, 12, 0, 12));
-        dialog.getContentPane().add(label, BorderLayout.NORTH);
+        JPanel heading = new JPanel(new java.awt.GridLayout(2, 1));
+        heading.add(label);
+        promptTime = new JLabel(clockText(), JLabel.CENTER); heading.add(promptTime);
+        dialog.getContentPane().add(heading, BorderLayout.NORTH);
         dialog.getContentPane().add(cards, BorderLayout.CENTER);
         dialog.pack();
         dialog.setLocationRelativeTo(this);
         prompt = dialog;
         dialog.setVisible(true);
     }
+
+    // 남은 시간은 표시용이며 제한 시간 초과와 승패는 서버에서 판정한다.
+    private void startClock(JsonObject state, String owner) {
+        long remaining = Math.max(0, Jx.lng(state, "remainingMillis", 0));
+        deadlineNanos = System.nanoTime() + remaining * 1_000_000L;
+        timeOwner = owner; countdown.start(); updateClock();
+    }
+
+    private String clockText() {
+        long remaining = Math.max(0, deadlineNanos - System.nanoTime());
+        long seconds = (remaining + 999_999_999L) / 1_000_000_000L;
+        return timeOwner + " · 남은 시간 " + seconds + "초";
+    }
+
+    private void updateClock() {
+        String text = clockText(); felt.setTimeText(text);
+        if (promptTime != null) promptTime.setText(text);
+    }
+
+    private void stopClock() {
+        countdown.stop(); deadlineNanos = 0; felt.setTimeText(" ");
+        if (promptTime != null) promptTime.setText(" ");
+    }
+
+    public void onConnectionLost() {
+        stopClock(); closePrompt(); roomId = null; session.roomId = null;
+        lastState = null; inGame = false; myReady = false;
+        felt.clearTable(); felt.lockHand();
+    }
+
+    @Override public void removeNotify() { stopClock(); super.removeNotify(); }
 }

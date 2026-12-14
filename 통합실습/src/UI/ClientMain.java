@@ -1,6 +1,4 @@
-package UI;
-
-import gsg.client.ui.MainFrame;
+package gsg.client.ui;
 
 import javax.swing.SwingUtilities;
 

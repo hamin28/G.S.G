@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.Socket;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -22,6 +23,7 @@ public class GameClient {
     private Socket socket;
     private BufferedReader in;
     private BufferedWriter out;
+    private volatile int generation;
 
     private int seq = 0;                                   // requestId 번호: req-1, req-2, ...
     private final Map<String, Consumer<JsonObject>> pending = new ConcurrentHashMap<>();
@@ -39,29 +41,38 @@ public class GameClient {
     }
 
     // [8-1] 접속하고 읽기 스레드를 시작
-    public void connect(String host, int port) throws IOException {
-        socket = new Socket(host, port);
+    public synchronized void connect(String host, int port) throws IOException {
+        close();
+        Socket next = new Socket();
+        try { next.connect(new InetSocketAddress(host, port), 3000); }
+        catch (IOException e) { try { next.close(); } catch (IOException ignored) { } throw e; }
+        socket = next;
         in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
         out = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8));
 
         // readLine()은 서버가 보낼 때까지 멈춰 있으므로 화면 스레드가 아닌 별도 스레드에서 읽는다
-        Thread reader = new Thread(this::readLoop, "server-reader");
+        final int connection = generation;
+        final BufferedReader readerInput = in;
+        Thread reader = new Thread(() -> readLoop(readerInput, connection), "server-reader");
         reader.setDaemon(true);   // 창을 닫으면 같이 종료
         reader.start();
     }
 
     // [8-1] 읽기 스레드가 하는 일: 한 줄 받을 때마다 handleLine
-    private void readLoop() {
+    private void readLoop(BufferedReader input, int connection) {
         try {
             String line;
-            while ((line = in.readLine()) != null) {
-                handleLine(line);
+            while ((line = input.readLine()) != null) {
+                handleLine(line, connection);
             }
         } catch (IOException e) {
             // 연결이 끊어짐 (아래에서 처리)
         }
-        if (onClosed != null) {
-            SwingUtilities.invokeLater(onClosed);
+        if (generation == connection) {
+            pending.clear();
+            SwingUtilities.invokeLater(() -> {
+                if (generation == connection && onClosed != null) onClosed.run();
+            });
         }
     }
 
@@ -69,7 +80,7 @@ public class GameClient {
     //       - 내 요청에 대한 응답(requestId가 있고 등록된 것)이면 그 요청의 콜백으로
     //       - 아니면 이벤트로 전달한다.
     // [8-3] 읽기 스레드는 화면 스레드가 아니므로, 화면을 만지는 코드는 반드시 invokeLater로 넘겨서 실행한다.
-    private void handleLine(String line) {
+    private void handleLine(String line, int connection) {
         final JsonObject msg;
         try {
             msg = JsonParser.parseString(line).getAsJsonObject();
@@ -77,12 +88,13 @@ public class GameClient {
             System.out.println("[수신/해석 실패] " + line);
             return;
         }
-        System.out.println("[수신] " + line);   // 개발 중 확인용: 실제 필드 이름을 여기서 볼 수 있음
+        System.out.println("[수신] " + (line.contains("resumeToken") ? Jx.str(msg, "type") + " (세션 정보 생략)" : line));
 
         String requestId = Jx.str(msg, "requestId");
         final Consumer<JsonObject> callback = (requestId == null) ? null : pending.remove(requestId);
 
         SwingUtilities.invokeLater(() -> {
+            if (generation != connection) return; // 이전 연결의 응답이 새 로비를 덮지 않게 한다.
             if (callback != null) {
                 callback.accept(msg);
             } else if (onEvent != null) {
@@ -109,13 +121,15 @@ public class GameClient {
 
     // [8-1] 한 줄 전송. println 대신 "\n"을 직접 붙임 (Windows의 \r\n 방지)
     private synchronized void send(String json) {
-        System.out.println("[송신] " + json);
+        System.out.println("[송신] " + (json.contains("resumeToken") ? "JOIN (세션 정보 생략)" : json));
         try {
+            if (out == null) throw new IOException("서버 연결이 없습니다.");
             out.write(json);
             out.write("\n");
             out.flush();
         } catch (IOException e) {
             System.out.println("[송신 실패] " + e.getMessage());
+            try { if (socket != null) socket.close(); } catch (IOException ignored) { }
         }
     }
 
@@ -135,7 +149,8 @@ public class GameClient {
         return message + " (" + code + ")";
     }
 
-    public void close() {
+    public synchronized void close() {
+        generation++; pending.clear(); out = null;
         try {
             if (socket != null) socket.close();
         } catch (IOException e) {

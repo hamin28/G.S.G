@@ -1,9 +1,14 @@
-2026-12-01 / GitHub main 03508c1b81ef28de89621cabd4509da595956804
-PASS: Java compilation (--release 21)
-PASS: 113 GitHub original files unchanged (SHA-256)
-PASS: logic 49,413 checks; 2,000 seeded rounds
-PASS: TCP 80 rounds; 9,859 checks
-PASS: latest UI two clients, 38 card actions, 3 normal settlements
-PASS: UI service actions 2; nonzero score label checks 11
-UNCHANGED: chat, nickname change, countdown display, dealer face-up display
-NOT FULLY VERIFIED: all special-action UI scenarios; wall-clock timeout; remote two-PC play
+2026-12-14 latest integration verification
+Team main: 00c41014f9020a0d1b037ee486bca6113d1d6aaf
+PASS: build.ps1 Java --release 21; Windows CMD build.cmd
+PASS: latest team game logic byte-identical; 49,413 condition checks / 2,000 seeded rounds
+PASS: TCP 80 complete rounds / 9,859 condition checks
+PASS: normal UI 3 settlements; service actions 2; nonzero score checks 10
+PASS: latest layout 417 checks: 50 cards, both gukjin states, effective pi, guides, stock/deck layers, floor bounds
+PASS: special UI 6 scenarios / 175 checks: bomb, sweep, jjok+sweep, ttadak+sweep, bomb+sweep, shake; optional deck tokens
+PASS: integrated UI 63 checks: chat, nickname, face-up dealer, decreasing timer, both capture views, disconnect and restored 900000 balance
+PASS: server chat/nickname 18; reconnect exceptions 11
+PASS: actual 31,507ms wait; postdeal forfeit=100000; predeal timeout free and opponent waits
+Integration fixes over team source: existing reconnect/countdown/chat/front-dealer; gukjin capture conversion; capture-group spacing; hand scroll
+LIMIT: in-memory sessions only; app/server restart does not persist accounts; no mid-round resume
+NOT TESTED: remote two-PC network deployment

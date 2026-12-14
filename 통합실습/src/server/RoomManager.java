@@ -11,6 +11,12 @@ import java.util.function.LongSupplier;
 public class RoomManager implements AutoCloseable {
     private final Vector<GameRoom> rooms = new Vector<>();
     private final Set<String> nicknames = new HashSet<>();
+    private static final class ReconnectSession {
+        long balance; GameUser active;
+        ReconnectSession(GameUser user) { balance = user.balance; active = user; }
+    }
+    // 서버가 실행 중인 동안만 복구한다. 토큰으로 다른 닉네임의 잔액을 가져갈 수 없게 한다.
+    private final Map<String, ReconnectSession> reconnectSessions = new HashMap<>();
     private final Gson gson = new GsonBuilder().serializeNulls().create();
     private final LongSupplier clock;
     private final Random random;
@@ -41,9 +47,21 @@ public class RoomManager implements AutoCloseable {
                 case "JOIN" -> {
                     String name = text(payload, "nickname", 12);
                     if (user.nickname == null) {
+                        String token = payload.has("resumeToken") ? string(payload, "resumeToken") : null;
+                        ReconnectSession previous = token == null ? null : reconnectSessions.get(token);
+                        if (token != null && previous == null)
+                            throw new RequestException("SESSION_EXPIRED", "서버가 재시작되어 이전 세션을 복구할 수 없습니다. 새 접속을 선택하세요.");
+                        if (previous != null && previous.active != null)
+                            throw new RequestException("SESSION_ACTIVE", "이전 연결을 정리 중입니다. 잠시 후 다시 접속하세요.");
                         if (!nicknames.add(name)) throw new RequestException("NICKNAME_TAKEN", "사용 중인 닉네임입니다.");
                         user.nickname = name;
-                    } else if (!user.nickname.equals(name)) {
+                        if (previous != null) {
+                            user.balance = previous.balance; previous.active = user; user.resumeToken = token;
+                        } else {
+                            user.resumeToken = UUID.randomUUID().toString();
+                            reconnectSessions.put(user.resumeToken, new ReconnectSession(user));
+                        }
+                    } else if (!user.nickname.equals(name)) { // 닉네임 변경 처리 로직
                         if (!nicknames.add(name)) throw new RequestException("NICKNAME_TAKEN", "사용 중인 닉네임입니다.");
                         nicknames.remove(user.nickname);
                         user.nickname = name;
@@ -55,6 +73,7 @@ public class RoomManager implements AutoCloseable {
                     }
                     ack.addProperty("playerId", user.playerId);
                     ack.addProperty("nickname", name); ack.addProperty("balance", user.balance);
+                    ack.addProperty("resumeToken", user.resumeToken);
                 }
                 case "LIST_ROOMS" -> events.add(new Event(user, "ROOM_LIST", roomList()));
                 case "CREATE_ROOM" -> {
@@ -115,6 +134,7 @@ public class RoomManager implements AutoCloseable {
                     room.rules.leave(room.seatFor(user));
                     ack.addProperty("roomId", room.roomId); updates(room, events, false);
                 }
+                // 채팅 서버 구현
                 case "CHAT" -> {
                     GameRoom room = requireRoom(user);
                     // 현 UI는 text, 프로토콜 초안은 message를 보내므로 두 필드를 모두 받는다.
@@ -310,6 +330,10 @@ public class RoomManager implements AutoCloseable {
         if (user.currentRoom != null) {
             GameRoom room = user.currentRoom;
             room.rules.leave(room.seatFor(user)); updates(room, events, false);
+        }
+        if (user.resumeToken != null) {
+            ReconnectSession saved = reconnectSessions.get(user.resumeToken);
+            if (saved != null && saved.active == user) { saved.balance = user.balance; saved.active = null; }
         }
         if (user.nickname != null) { nicknames.remove(user.nickname); user.nickname = null; }
         flush(events);

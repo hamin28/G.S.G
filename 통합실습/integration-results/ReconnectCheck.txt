@@ -1,0 +1,4 @@
+클라이언트 접속: player-81ef3038-3780-48b3-87f0-18ad6b24b85e
+클라이언트 접속: player-d70ad3ea-b354-42af-8289-31323fa0c2b4
+클라이언트 접속: player-46ca20bc-eee1-4912-8206-8d08adf20fb9
+RECONNECT PASS: active-session rejection, unknown token rejection, idle reconnect, token retention, nickname change, server restart; 11 checks

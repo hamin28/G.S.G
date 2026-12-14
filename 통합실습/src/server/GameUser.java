@@ -12,6 +12,7 @@ import java.util.*;
 public class GameUser extends Thread {
     final String playerId = "player-" + UUID.randomUUID();
     String nickname;
+    String resumeToken;
     GameRoom currentRoom;
     // 계정 저장소 연결 전, 접속 세션에서만 유지하는 테스트 잔액이다.
     long balance;

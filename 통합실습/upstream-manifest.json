@@ -1,0 +1,465 @@
+{
+  "commit": "00c41014f9020a0d1b037ee486bca6113d1d6aaf",
+  "files": [
+    {
+      "path": ".gitignore",
+      "upstreamSha256": "8c1315aed681b8357649a2646244f0e411a4cf4dd7e6f9efba5ac046a0fc2123"
+    },
+    {
+      "path": "README.md",
+      "upstreamSha256": "d1630ac2a4b117e1a442d28ad8486e18f647403c59cc04b77729d1eef3b50448"
+    },
+    {
+      "path": "data/cards.json",
+      "upstreamSha256": "36dc061c15d9f1f66caf1bf69c9226a34c583b39fb09fac123c0744e5f26c357"
+    },
+    {
+      "path": "docs/CLIENT_UI.md",
+      "upstreamSha256": "b29d9119958903c81e5d2e2932478859b1c16b5a0eaa7a1800d7578445ad11f2"
+    },
+    {
+      "path": "docs/GAME_LOGIC.md",
+      "upstreamSha256": "209d921e9191e348425589382bf2cfadc657c181ae0996377db5d21a294e189e"
+    },
+    {
+      "path": "docs/card-resources.md",
+      "upstreamSha256": "263f4992fe8ca6a4f4336685e3c49ba25257a8b2f2a184701224010d0755f078"
+    },
+    {
+      "path": "docs/protocol.md",
+      "upstreamSha256": "96f847eca5c6668ef8daeec48a64b2cf0fbc281d9aa38bf441f007e7740c32fb"
+    },
+    {
+      "path": "docs/server.md",
+      "upstreamSha256": "edb54ec16ec0f58368cafdc00f386fc4f947b03f400eb485c09a082a14413ba4"
+    },
+    {
+      "path": "docs/ui-screens/1_lobby.png",
+      "upstreamSha256": "875683abcb7e6f88ab0c65d902056405fd9d03181b8d1adaa71b3929c67eee54"
+    },
+    {
+      "path": "docs/ui-screens/2_room_waiting.png",
+      "upstreamSha256": "018b56b328cd9ef4b30d5de17596eef37184be173bc2a8f71df15ab4948795ba"
+    },
+    {
+      "path": "docs/ui-screens/3_room_game.png",
+      "upstreamSha256": "775d169b6d53f985069848e380161080281cad04be59b39c4f65ddb4c08102a3"
+    },
+    {
+      "path": "docs/ui-screens/4_choice_capture.png",
+      "upstreamSha256": "887cc62684728356b297543deb689cdf8064e4fa2f5e32811dd25ca987573b67"
+    },
+    {
+      "path": "docs/ui-screens/5_choice_gostop.png",
+      "upstreamSha256": "b4248f3b288382166912de2a3abdfb1898c0e72d2b66e5e17036c85544289c86"
+    },
+    {
+      "path": "hwatu_image/april_1.png",
+      "upstreamSha256": "9e92da8daf7e1f6022621cf3e5ee138f5199c2dd6b55c202ac0255d77609b526"
+    },
+    {
+      "path": "hwatu_image/april_2.png",
+      "upstreamSha256": "b9de7f13da7094581c4ea87d933fe29d011c518a034e282d4bcff9c9e433f972"
+    },
+    {
+      "path": "hwatu_image/april_3.png",
+      "upstreamSha256": "45a1b0eaae9ca6deb3fa9a0d3741308595ef72a01c4bf96ba6bd22f04742d1f8"
+    },
+    {
+      "path": "hwatu_image/april_4.png",
+      "upstreamSha256": "32f2b6405b6020f7874f0b6c09e759a8ad9b7615df94ef3553a06c61e3f83d1d"
+    },
+    {
+      "path": "hwatu_image/august_1.png",
+      "upstreamSha256": "ad387d13c5f27639d2fec40a49d08df6b5e3bc004eee7241057c632ee66a4523"
+    },
+    {
+      "path": "hwatu_image/august_2.png",
+      "upstreamSha256": "e2600006719171c1e7778a5c47c5ae57f873b6543db63bb844f81b7735c953c3"
+    },
+    {
+      "path": "hwatu_image/august_3.png",
+      "upstreamSha256": "5176e220e334ab966bd37fc42cf2b4c77b95cdfe6169ca057ffe6f0398f2be21"
+    },
+    {
+      "path": "hwatu_image/august_4.png",
+      "upstreamSha256": "66e784f453e3263113b7c20825b8524cab571a09946543ec15dcd2e40b1c8d14"
+    },
+    {
+      "path": "hwatu_image/back.png",
+      "upstreamSha256": "89d0182f351f5d7951a8e8e76b19a41a1d93d7c9a4e3298daed1f586ce1e3362"
+    },
+    {
+      "path": "hwatu_image/bomb.png",
+      "upstreamSha256": "4f39c7f69961ecdf86580cc37c6c02a9ead7bdf4ce43958755441d31192d8685"
+    },
+    {
+      "path": "hwatu_image/bonus_1.png",
+      "upstreamSha256": "e6f17c73e438782f20ab9100313fd549abd25da438c3cadabf3b5b60538eca95"
+    },
+    {
+      "path": "hwatu_image/bonus_2.png",
+      "upstreamSha256": "d4e81c2d4519e38e5dbb9d8eae931a4fdf612afece672ae7016969ce59e78686"
+    },
+    {
+      "path": "hwatu_image/december_1.png",
+      "upstreamSha256": "00248a7c0d2852cf9ea932a2e7f484b099f27890b03354a2bda407a1622dd2e0"
+    },
+    {
+      "path": "hwatu_image/december_2.png",
+      "upstreamSha256": "5a562bd5781bcd610fa29da1ecceccbf00ddd4bd475d33edb927d60930a20f7f"
+    },
+    {
+      "path": "hwatu_image/december_3.png",
+      "upstreamSha256": "ac113dc075743742272a01421065a4a0fe67cb85a03800480cb8a5adf53f0497"
+    },
+    {
+      "path": "hwatu_image/december_4.png",
+      "upstreamSha256": "3a2669ad06765ff0a3b07ac85c624a9115af4ab31fe39ba38c32fcc98c24b5cc"
+    },
+    {
+      "path": "hwatu_image/february_1.png",
+      "upstreamSha256": "b97f13bf5f3ac337c73d033bd6cb8c35b6c4cd5b737991a11e9fdd9b0639b72e"
+    },
+    {
+      "path": "hwatu_image/february_2.png",
+      "upstreamSha256": "0b48b8bd4a9a68a16b4cb20a167ad01c136ca8f02ab45711a1f8f7ae18d20fe1"
+    },
+    {
+      "path": "hwatu_image/february_3.png",
+      "upstreamSha256": "eb82965110e7b69c5086e401b6850720c184c0074ee7e954938862ef25014960"
+    },
+    {
+      "path": "hwatu_image/february_4.png",
+      "upstreamSha256": "fe0b11079d233276c020d2161016572f0636de13881b8047889b91003a1c89be"
+    },
+    {
+      "path": "hwatu_image/january_1.png",
+      "upstreamSha256": "434a187fe0446db1e414268339396c0ec75fd3bb096565f7d5dea0f0b3640997"
+    },
+    {
+      "path": "hwatu_image/january_2.png",
+      "upstreamSha256": "9b68b019302f65623f2dac6d0cb10ea7c2453ca5bd0f0e318a446c784db8ef36"
+    },
+    {
+      "path": "hwatu_image/january_3.png",
+      "upstreamSha256": "dc6ded178dfae927fa212303d9e64bc3c0c30ea584cd4f32a9c91b1f3d7ae804"
+    },
+    {
+      "path": "hwatu_image/january_4.png",
+      "upstreamSha256": "cabb6ba83b7a815cbb1afc546548114560f3f6b0b94bf7f6b3443c5ee5ab309b"
+    },
+    {
+      "path": "hwatu_image/july_1.png",
+      "upstreamSha256": "2ec9176503ccd8e13e3dad2c075d7e2ca3e88b860dfca3936ed6f8cc642a07f8"
+    },
+    {
+      "path": "hwatu_image/july_2.png",
+      "upstreamSha256": "2ca926ef71e11f93e6700a05a5d192d0250f12c791a2d876641975bd2c23ee44"
+    },
+    {
+      "path": "hwatu_image/july_3.png",
+      "upstreamSha256": "1860c9cbcbf3e4229b520b621ca1278973e2b3aff9ed546d066bad065f68962c"
+    },
+    {
+      "path": "hwatu_image/july_4.png",
+      "upstreamSha256": "551e958c512edd221c3346c7f6b08e6eefd5136d205cc4223958efbdcfb315e2"
+    },
+    {
+      "path": "hwatu_image/june_1.png",
+      "upstreamSha256": "0759397be27170826a385fbb0399660e6736edfa0b616fd9e5bb67300e7aa6ec"
+    },
+    {
+      "path": "hwatu_image/june_2.png",
+      "upstreamSha256": "fee0462eccdae811a8f42cefecc5f66fff73579bb1bb610ec61eb05ed697c281"
+    },
+    {
+      "path": "hwatu_image/june_3.png",
+      "upstreamSha256": "d0d116354d4a8d21a03e175cd05564b01018826df88af388024373d061a119f0"
+    },
+    {
+      "path": "hwatu_image/june_4.png",
+      "upstreamSha256": "dc7a9ede4a6a00a41dddf355eee862c3ea85d8e19cf5bc0fe17ef23ccd35e469"
+    },
+    {
+      "path": "hwatu_image/march_1.png",
+      "upstreamSha256": "d5b36747c2fbf2b0645bf5615b796be64f2e7d36174a5ca7cc1a9f5319100cf7"
+    },
+    {
+      "path": "hwatu_image/march_2.png",
+      "upstreamSha256": "75baa09cd9407359068d39493498a77bf417ab29ba24782b59339bbb60730a38"
+    },
+    {
+      "path": "hwatu_image/march_3.png",
+      "upstreamSha256": "d273df944048f370730b81ac3feaefe7cf885c75883914799e209b014dfb64bc"
+    },
+    {
+      "path": "hwatu_image/march_4.png",
+      "upstreamSha256": "10ce4fb8bf5113d2d8dc10bf6f7d685cf9b1f0cf8194a299d1d3b40c309d363c"
+    },
+    {
+      "path": "hwatu_image/may_1.png",
+      "upstreamSha256": "878c9d76eab5edf0cd8b3b827e4c00fffad9660e1a47b95b03afd12f2030bae3"
+    },
+    {
+      "path": "hwatu_image/may_2.png",
+      "upstreamSha256": "631946b4015443f46cc44c007730efdc28b23955c3c93ff6227214fa7ffc1634"
+    },
+    {
+      "path": "hwatu_image/may_3.png",
+      "upstreamSha256": "fc2af43a15aa76b86458f2e7f5b2feafd0c08ffef491c4bbbb2e49745bb54053"
+    },
+    {
+      "path": "hwatu_image/may_4.png",
+      "upstreamSha256": "4a18cdd8daeb1a0e973c231bc786602fc51a18f52ff4224b3c424528351f7afd"
+    },
+    {
+      "path": "hwatu_image/november_1.png",
+      "upstreamSha256": "5eb8637754295bdf9dfaced44551094547413b54cc3ec493e19129a50502dc13"
+    },
+    {
+      "path": "hwatu_image/november_2.png",
+      "upstreamSha256": "26efa3a44721a490eea7cc7f474eac6535ae09cc8aab6e470bbe04475da333c8"
+    },
+    {
+      "path": "hwatu_image/november_3.png",
+      "upstreamSha256": "8af09e363aad94a7a9047ed34a02ab44a12d272500a7ac872bd0f00a1237373c"
+    },
+    {
+      "path": "hwatu_image/november_4.png",
+      "upstreamSha256": "94f0f712f4440da09daa69088a10f4a0ebd8bc25f69f63ba04347cf286967254"
+    },
+    {
+      "path": "hwatu_image/october_1.png",
+      "upstreamSha256": "d305b3175f4dab26e63e65834b5bac97630c383d946f97267ceb4d690e4dd518"
+    },
+    {
+      "path": "hwatu_image/october_2.png",
+      "upstreamSha256": "2e18c7c22726d607ec9e46d2977235e23114143cf91dcf9e2b1d876b6452cdb6"
+    },
+    {
+      "path": "hwatu_image/october_3.png",
+      "upstreamSha256": "d7b956829f247c14769cc7164f74fa5737f8cee30b2cd1d410bc8076a4cafbc5"
+    },
+    {
+      "path": "hwatu_image/october_4.png",
+      "upstreamSha256": "b18fcbac415d7366233ad6de1a84f815415c3da2f7c309bf3f19d8abcec97483"
+    },
+    {
+      "path": "hwatu_image/september_1.png",
+      "upstreamSha256": "8cc2f1dabf2dd0339a36658d9a6eaa5336b26790df45dda8f52808a83648e4eb"
+    },
+    {
+      "path": "hwatu_image/september_2.png",
+      "upstreamSha256": "e071aecde3db6616335a716e3a806b9d016d566f976203ba5b3b7c08c3810bb2"
+    },
+    {
+      "path": "hwatu_image/september_3.png",
+      "upstreamSha256": "f074210e5f4a391915619b99d3aeac0da8df3495d00bbb19d247fa302ed289b8"
+    },
+    {
+      "path": "hwatu_image/september_4.png",
+      "upstreamSha256": "12f781c83af137268ef9c78d61c3f8b0fdbc4876a0b25bbc96699299ab46315e"
+    },
+    {
+      "path": "src/GameLogic/GAME_LOGIC.md",
+      "upstreamSha256": "11492d1bc0a39acfc77843898f29fc1e20c36f0c01a46b1cc58e14e6107cfe46"
+    },
+    {
+      "path": "src/GameLogic/README.md",
+      "upstreamSha256": "3372cdb0754402f29c296f2d8d0420bd0350cf6b342274cbacda65388eb2eb96"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS.txt",
+      "upstreamSha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS_JDK21.txt",
+      "upstreamSha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS_JDK26.txt",
+      "upstreamSha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
+    },
+    {
+      "path": "src/GameLogic/pom.xml",
+      "upstreamSha256": "b16ffddbbd0b98b5ea1fe3057527bff842471836bea5b46030eda4e68d702e23"
+    },
+    {
+      "path": "src/GameLogic/run-checks.ps1",
+      "upstreamSha256": "c92b2f7316782aaab2408ee2503ed3b1a19aeee70476d5377fbd86a65a712dd2"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/Card.java",
+      "upstreamSha256": "6b423e524ca905e28d71a1fec819f339a1e05b1bcd6a5f243d950da288cbe4ec"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/CardMatcher.java",
+      "upstreamSha256": "81e0ed40a12602367273149efd7fde7732ec5386c4d66f8701b2b4ca4da9b4b9"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/CardType.java",
+      "upstreamSha256": "c5a0c5885ba9bb309b0ed30ef35bba9be6e1126e46acc8a0f115bf929b07dd70"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/DealerSelection.java",
+      "upstreamSha256": "806f51afac885a23fa3e9aac97f2b1b0ceb7dfd4c3a4916f7661d533cc99b511"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/DeckManager.java",
+      "upstreamSha256": "8640008a17da78d089836f2d18f87d92b3d28114483a5ce7be3a512beb0f8a42"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/GameState.java",
+      "upstreamSha256": "58025584ba2d33e11ecbb04421b671d6afecb5161736346b017946c5ed9105cd"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/GoStopRules.java",
+      "upstreamSha256": "aa2a2f76aa7393c32100ddcb3d1e8cb6533607d226e28f71693504b94bc9dd75"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/LogicConsole.java",
+      "upstreamSha256": "9fb77642547b7ff891e93ed76b5c484165a1da32dbdc3ecdb07e1c75f7e79aff"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/MatchEngine.java",
+      "upstreamSha256": "8a965f53fd297d575ea8588319d0576b7eee3f702a4b66fe99cb957a8745f4f4"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/RoomRules.java",
+      "upstreamSha256": "074ecf85e1dff601cebf405c9980ec2f9f2060d752efb831495da9d5d118c490"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/RoundInitializer.java",
+      "upstreamSha256": "7e07087dbac1098ecc15e8f17371d9b3b0130f35dd074f28772a4f68ed38a57c"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/ScoreCalculator.java",
+      "upstreamSha256": "b3f53d1458e5ac58e389f375c021db23f92cd63194d33080c530ce1968b5838a"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/SettlementCalculator.java",
+      "upstreamSha256": "f1aa7a3aec988041eb33212dcfdcc1e646219ef73a5cdc315ae1ab51f3d69eaa"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/SpecialRules.java",
+      "upstreamSha256": "05d258133f7bec508fc78568261307c6ba6afe7e99623328569615fa63231ac8"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnEngine.java",
+      "upstreamSha256": "908811fe694868253cf68ee8ed5c1cd3906e176e4887d5a7da0ffabf7bce371e"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnMatcher.java",
+      "upstreamSha256": "8e75b62870833124eb01bbe42af67e2613eab8d76d53f5a3b63d3123b17ca771"
+    },
+    {
+      "path": "src/GameLogic/src/main/java/gallaemallae/game/TurnState.java",
+      "upstreamSha256": "3d8d2820c0a7d77d40bab5bd39276ff7eb61bfb7ee72a33c9b9ce9f994c42efe"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/FullGameCheck.java",
+      "upstreamSha256": "d9586cfffb82d999e5ea0665b1bc604d5e4e93e7c487142a7be4c117e17e7498"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/GameRulesCheck.java",
+      "upstreamSha256": "413aafe4722c0ff5c729426b3c0ecc7fa1477d7d7cb18b4bacd9ada6d9bf3f6b"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step5Check.java",
+      "upstreamSha256": "87e2ccca540b1c6f24709c38c1f862370b99f5d3bab843c64c700df152c17b18"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step6Check.java",
+      "upstreamSha256": "062a32633947e416bdaf0b5c7d803cc4b5c5515b05ff28537d9c3269e7c6cc1c"
+    },
+    {
+      "path": "src/GameLogic/src/test/java/gallaemallae/game/Step7Check.java",
+      "upstreamSha256": "d628922da6e76cbdad5f65f7361cdbb5eb307d43e81a2bc02c90ae7ddff3164d"
+    },
+    {
+      "path": "src/GameLogic/검증기록.md",
+      "upstreamSha256": "514ab9e19058ced57e43bc139f2a60be7f527da29b20ade0cca5e11e54074fe5"
+    },
+    {
+      "path": "src/UI/CapturePane.java",
+      "upstreamSha256": "913171dbf1cf5b7e9b96584718834c2c2bce72452f8717577f6d9e4d2a6ba4c7"
+    },
+    {
+      "path": "src/UI/CardCatalog.java",
+      "upstreamSha256": "d00a49f6fd196817950faa8e510f36bf2f6069e6d0b60934d6640193d0bdeb04"
+    },
+    {
+      "path": "src/UI/CardView.java",
+      "upstreamSha256": "01cbc7578778fd7c7d0bcee5a7608ec43305c2c81b3b4a69530a945ed97cc1c8"
+    },
+    {
+      "path": "src/UI/ClientMain.java",
+      "upstreamSha256": "f96711b1035950c2db646bb3a0f05f5ba7dba72f4aa4ab73f1178c51b53feda6"
+    },
+    {
+      "path": "src/UI/FeltPanel.java",
+      "upstreamSha256": "a8b71d1195417bfe43fa74e2326127a8a27e670afb0e390b0aabde41dc74b758"
+    },
+    {
+      "path": "src/UI/FloorPane.java",
+      "upstreamSha256": "afa548a9c279fe5cb348fb8414acc0e7642a9ab21f73b117cfee6bf6dfe31ba6"
+    },
+    {
+      "path": "src/UI/GameClient.java",
+      "upstreamSha256": "c7804d6e9a373bb6aea91e269ae3c8a56f7e6060b42368c5d1af5281efa02da2"
+    },
+    {
+      "path": "src/UI/GamePanel.java",
+      "upstreamSha256": "b75e45b36703b57cb29e20a7c14e867fe6fb158bec89236c4799bdbbaaaffdd0"
+    },
+    {
+      "path": "src/UI/Jx.java",
+      "upstreamSha256": "a6069d0cfea172f1efca51aafb4bdd2cce4c911cdb5e45478509992e90be0f5c"
+    },
+    {
+      "path": "src/UI/LobbyPanel.java",
+      "upstreamSha256": "290ba4f9f813eebfde870dff071540068550f9ea0a10cd802cdbd10bcd4d06f1"
+    },
+    {
+      "path": "src/UI/MainFrame.java",
+      "upstreamSha256": "e17a1cb106897feea65265f5240ecc9cff340d98faaade7bf30d48a24608cca2"
+    },
+    {
+      "path": "src/UI/RoomRow.java",
+      "upstreamSha256": "61d20a099380e12e288f81dfee72a7e59a0917b0bdb287613d4dc9002ecf1d8f"
+    },
+    {
+      "path": "src/UI/Session.java",
+      "upstreamSha256": "9c16cf972fee8b9777da926aeb782e8097f03e04901ce33d8c45a0ab80d4f99d"
+    },
+    {
+      "path": "src/server/GameRoom.java",
+      "upstreamSha256": "dbefa08d6ce824a41e5d0cd2be5ff745dfba4bcac71a637d41f7fdd0c5e1e4b3"
+    },
+    {
+      "path": "src/server/GameUser.java",
+      "upstreamSha256": "0ff47b637b3c8d05183a4be9a9795224cd5922ddffb71167d8adfad8c8e7de3d"
+    },
+    {
+      "path": "src/server/NETWORK_SERVER.md",
+      "upstreamSha256": "3931c86dc3aa4d36d1fd1e9d6157c26a3a110885319a5b9eb341634f31f7bf82"
+    },
+    {
+      "path": "src/server/RoomManager.java",
+      "upstreamSha256": "db428a83a83868251317dea80cea4f6e3d1eb9b9f83cf172909eb8b3c56d9f72"
+    },
+    {
+      "path": "src/server/ServerMain.java",
+      "upstreamSha256": "25c42ca9bed0942bb20d70d3fb95bff7ab03fccb41716cf7fe9095835fc96fe8"
+    },
+    {
+      "path": "src/server/protocol/Message.java",
+      "upstreamSha256": "f2ffc27c5a8fad5ae06afc04cb72630a7c0a3f0b88606298032dd5924a1d8137"
+    },
+    {
+      "path": "ui-demo/index.html",
+      "upstreamSha256": "e76bfcb3da5a321e9f1b5c117eb5d6d8a1b61e435f6b3f6a61652e8905ad62c9"
+    }
+  ]
+}

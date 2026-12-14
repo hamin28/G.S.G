@@ -6,6 +6,9 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.SwingWorker;
 
 import com.google.gson.JsonObject;
 
@@ -18,11 +21,17 @@ public class MainFrame extends JFrame {
 	private LobbyPanel lobby;
 	private GamePanel game;
 	private final String presetNickname; // 개발 중 닉네임 입력창을 건너뛰고 싶을 때 (null이면 물어봄)
+	private final String host;
+	private final int port;
+	private final JLabel connectionStatus = new JLabel("서버에 연결하는 중입니다.", JLabel.CENTER);
+	private final JButton reconnect = new JButton("다시 접속");
+	private boolean connecting, needsNickname;
 
 	public MainFrame(String host, int port, String presetNickname) {
 		super("갈래? 말래?");
 		this.presetNickname = presetNickname;
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.host = host; this.port = port;
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
 		// [8-0] 카드 이미지를 백그라운드에서 미리 읽어 둠 (게임 화면이 처음 뜰 때 끊기지 않게)
 		CardView.preloadInBackground();
@@ -30,16 +39,6 @@ public class MainFrame extends JFrame {
 		// [8-2] 서버에서 이벤트(requestId 없는 메시지)가 오면 onServerEvent가 처리
 		client.setOnEvent(this::onServerEvent);
 		client.setOnClosed(this::onDisconnected);
-
-		// [8-1] 서버에 접속 (실패하면 안내 후 종료)
-		try {
-			client.connect(host, port);
-		} catch (IOException e) {
-			JOptionPane.showMessageDialog(null,
-					"서버에 연결할 수 없습니다. (" + host + ":" + port + ")\n서버가 실행 중인지 확인하세요.\n" + e.getMessage(), "연결 실패",
-					JOptionPane.ERROR_MESSAGE);
-			System.exit(1);
-		}
 
 		// 로비 화면: 방에 들어가기로 정해지면(roomId) 게임 화면으로 전환
 		lobby = new LobbyPanel(client, session, roomId -> {
@@ -56,34 +55,53 @@ public class MainFrame extends JFrame {
 
 		root.add(lobby, "lobby");
 		root.add(game, "game");
+		JPanel connectionPanel = new JPanel(new java.awt.BorderLayout(12, 12));
+		connectionPanel.add(connectionStatus, java.awt.BorderLayout.CENTER);
+		connectionPanel.add(reconnect, java.awt.BorderLayout.SOUTH);
+		root.add(connectionPanel, "connection");
+		reconnect.addActionListener(e -> connectToServer());
 		setContentPane(root);
 
 		setSize(1240, 820);
 		setLocationRelativeTo(null);
 
-		join(); // [8-3] 닉네임으로 서버에 등록
+		addWindowListener(new java.awt.event.WindowAdapter() {
+			@Override public void windowClosed(java.awt.event.WindowEvent e) {
+				client.close(); game.onConnectionLost();
+			}
+		});
+		connectToServer();
 	}
 
 	// [8-3] 닉네임을 정하고 JOIN 요청. ACK에서 playerId, balance를 받아 session에 저장
 	private void join() {
-		String nick = (presetNickname != null) ? presetNickname : askNickname();
+		String nick = needsNickname ? askNickname() : session.resumeToken != null ? session.nickname
+				: (presetNickname != null ? presetNickname : askNickname());
 		if (nick == null) {
-			System.exit(0); // 닉네임 입력을 취소하면 종료
+			client.close(); connectionStatus.setText("닉네임 입력을 취소했습니다. 다시 접속할 수 있습니다.");
+			reconnect.setEnabled(true); return;
 		}
 		session.nickname = nick;
 		JsonObject payload = new JsonObject();
 		payload.addProperty("nickname", nick);
+		if (session.resumeToken != null) payload.addProperty("resumeToken", session.resumeToken);
 		client.request("JOIN", payload, resp -> {
 			if (GameClient.isError(resp)) {
 				JOptionPane.showMessageDialog(this, GameClient.errorText(resp), "접속 실패", JOptionPane.WARNING_MESSAGE);
-				if (presetNickname != null)
-					System.exit(1);
-				join(); // 닉네임이 거절되면 다시 입력
+				String code = Jx.str(Jx.body(resp), "code");
+				needsNickname = "NICKNAME_TAKEN".equals(code);
+				if ("SESSION_EXPIRED".equals(code) && JOptionPane.showConfirmDialog(this,
+						"서버 재시작으로 이전 잔액 복구가 불가능합니다. 초기금으로 새로 접속할까요?",
+						"새 접속", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) session.resumeToken = null;
+				client.close(); reconnect.setEnabled(true);
+				connectionStatus.setText("접속이 완료되지 않았습니다. 다시 접속을 눌러 주세요.");
 				return;
 			}
 			JsonObject b = Jx.body(resp);
 			session.playerId = Jx.str(b, "playerId");
 			session.balance = Jx.lng(b, "balance", 0);
+			session.resumeToken = Jx.str(b, "resumeToken"); needsNickname = false;
+			cards.show(root, "lobby");
 			lobby.updateProfile();
 			lobby.refresh(); // 방 목록 요청
 		});
@@ -145,7 +163,27 @@ public class MainFrame extends JFrame {
 
 	// 연결이 끊어졌을 때
 	private void onDisconnected() {
-		JOptionPane.showMessageDialog(this, "서버와의 연결이 끊어졌습니다.", "연결 종료", JOptionPane.ERROR_MESSAGE);
-		System.exit(0); // TODO(선택): 다시 접속하는 기능
+		game.onConnectionLost(); session.playerId = null;
+		connectionStatus.setText("<html><center>서버와의 연결이 끊어졌습니다.<br>진행 중인 판은 기존 규칙에 따라 기권 처리됩니다.<br>다시 접속하면 정산된 잔액으로 로비에 돌아갑니다.</center></html>");
+		cards.show(root, "connection"); reconnect.setEnabled(true);
+	}
+
+	private void connectToServer() {
+		if (connecting) return;
+		connecting = true; reconnect.setEnabled(false); session.playerId = null;
+		game.onConnectionLost(); cards.show(root, "connection");
+		connectionStatus.setText("서버에 연결하는 중입니다. " + host + ":" + port);
+		new SwingWorker<Void, Void>() {
+			@Override protected Void doInBackground() throws Exception { client.connect(host, port); return null; }
+			@Override protected void done() {
+				connecting = false;
+				if (!isDisplayable()) { client.close(); return; }
+				try { get(); join(); }
+				catch (Exception e) {
+					client.close(); connectionStatus.setText("서버에 연결할 수 없습니다. 서버 실행과 주소·포트를 확인하세요.");
+					reconnect.setEnabled(true);
+				}
+			}
+		}.execute();
 	}
 }
