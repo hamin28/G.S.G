@@ -157,3 +157,8 @@ flowchart TB
 ### 라이브러리
 
 - [Gson](https://github.com/google/gson) — Apache License 2.0
+
+### BGM 사용 오픈소스
+• 곡명: Town 3 (RPG Maker VX Ace 기본 RTP 수록곡)
+• 저작권자: © Gotcha Gotcha Games Inc. / YOJI OJIMA. All Rights Reserved.
+• 이용 근거: 정품 RPG Maker VX Ace 이용약관(Material Terms and Conditions)에 의거, 비상업적 학술·과제 목적으로 사용함.
