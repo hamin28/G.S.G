@@ -1,0 +1,1 @@
+FLOOR STACK PASS: two-to-three transition, two month groups, visible overlap, count labels, stable layout, resize, empty stock, dissolve and capture removal; 1470 checks

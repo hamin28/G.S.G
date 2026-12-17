@@ -205,7 +205,7 @@ public class GamePanel extends JPanel {
     // ====================================================================== [8-6] 선 선택
 
     // DEALER_SELECTION: roomId, selectionId, drawNumber, choices(Card 배열), remainingMillis
-    // TODO(확인): 선택지 카드를 뒷면으로 보여 주는 것이 맞는지 (앞면이 공개되는 규칙이면 CardCatalog.pathOf(id)로 바꿈)
+    // 선결정은 패를 보기 전에 고르는 추첨이므로 뒷면만 표시하고, 클릭한 카드 ID는 서버에 전송한다.
     // TODO(선택): remainingMillis로 남은 시간 카운트다운 표시
     public void onDealerSelection(JsonObject b) {
         if (roomId == null) return;
@@ -228,7 +228,7 @@ public class GamePanel extends JPanel {
         JPanel cards = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 8));
         for (JsonElement c : choices) {
             final int cardId = Jx.cardId(c);
-            CardView cv = new CardView(CardCatalog.pathOf(cardId));
+            CardView cv = new CardView(CardCatalog.BACK);
             cv.setOnClick(() -> selectDealer(selectionId, drawNumber, cardId));
             cards.add(cv);
         }

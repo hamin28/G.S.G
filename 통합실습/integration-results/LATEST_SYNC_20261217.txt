@@ -9,3 +9,6 @@ PASS: existing two-window FinishUiCheck, 63 checks (chat, nickname, face-up deal
 Retained latest team lobby automatic refresh and all prior integration adaptations.
 Different-laptop Wi-Fi session: not executed in this automated check.
 No new game/server rules or BGM playback behavior introduced.
+
+PASS: dealer candidates restored to upstream face-down display; two-window UI regression 63 checks.
+PASS: floor stacking 1,470 checks (30 randomized layouts); original layout 417; two-window UI 63 checks.

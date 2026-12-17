@@ -1,3 +1,7 @@
+2026-12-17 floor UI: overlap same-month triples with visible edges/counts; preserve matching and scoring.
+
+2026-12-17 dealer UI: restore upstream face-down choice cards; preserve selection IDs and server rules.
+
 2026-12-17 latest integration
 Team main: 5368dca996c7d95ccfc6db65e1bcf5934050f934
 Kept automatic lobby refresh, existing integration adaptations and all game/server rules.

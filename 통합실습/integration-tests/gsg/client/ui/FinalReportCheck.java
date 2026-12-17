@@ -163,7 +163,7 @@ public final class FinalReportCheck {
     private static void verifyDealer() {
         for(Window window:Window.getWindows()) if(window instanceof JDialog d && d.isShowing() && d.getTitle().equals("선 정하기"))
             for(Component c:components(d)) if(c instanceof CardView card) {
-                ok(field(card,"image")!=CardView.load(CardCatalog.BACK),"dealer card face-up"); countTitleCards++;
+                ok(field(card,"image")==CardView.load(CardCatalog.BACK),"dealer card face-down"); countTitleCards++;
             }
     }
     private static Set<Integer> captureIds(CapturePane panel) {
@@ -216,7 +216,7 @@ public final class FinalReportCheck {
             chat(a,b,"채팅 왕복 확인 A"); chat(b,a,"채팅 왕복 확인 B");
             save(a,"02-chat");
             click(a.frame,"준비"); click(b.frame,"준비");
-            await(() -> a.state!=null && b.state!=null,"start after face-up dealer choice");
+            await(() -> a.state!=null && b.state!=null,"start after face-down dealer choice");
             ok(countTitleCards>0,"dealer image checks ran");
             edt(() -> {});
             String time=((JLabel)field(a.felt,"timeLabel")).getText();
@@ -250,7 +250,7 @@ public final class FinalReportCheck {
             ok(a.session.roomId==null,"reconnect returns to lobby not abandoned round");
             save(a,"07-reconnected-lobby");
             ok(!((javax.swing.Timer)field(a.panel,"countdown")).isRunning(),"timer stopped after disconnect");
-            System.out.println("FINISH PASS: chat UI both directions, nickname UI, face-up dealer, real countdown, capture image IDs both views, forfeit 100000, reconnect balance 900000; "+checks+" checks");
+            System.out.println("FINISH PASS: chat UI both directions, nickname UI, face-down dealer, real countdown, capture image IDs both views, forfeit 100000, reconnect balance 900000; "+checks+" checks");
         } finally { edt(dialogs::stop); }
     }
 }

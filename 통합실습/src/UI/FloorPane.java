@@ -10,6 +10,9 @@ import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -28,6 +31,8 @@ public class FloorPane extends JPanel {
     private int stock = 0;
     private Dimension cardSize;
     private Rectangle deckRect = new Rectangle();
+    private final Map<Integer, Rectangle> stackRects = new LinkedHashMap<>();
+    private final Map<Integer, Integer> stackCounts = new HashMap<>();
 
     public FloorPane() {
         // TODO 1-1: 레이아웃 매니저를 쓰지 않도록 설정 (좌표를 직접 지정)
@@ -39,7 +44,19 @@ public class FloorPane extends JPanel {
     	setOpaque(false);
     }
 
+    // 같은 월 3장 묶음이 풀리면 남은 패를 다시 개별 배치한다.
+    private static int monthOf(int id) { return id >= 1 && id <= 48 ? (id - 1) / 4 + 1 : -id; }
+
+    @Override public boolean isOptimizedDrawingEnabled() { return false; }
+
     public void setCards(List<Integer> newIds) {
+        Map<Integer, Integer> before = new HashMap<>(), after = new HashMap<>();
+        for (int id : ids) before.merge(monthOf(id), 1, Integer::sum);
+        for (int id : newIds) after.merge(monthOf(id), 1, Integer::sum);
+        for (int id : newIds) {
+            int month = monthOf(id);
+            if (before.getOrDefault(month, 0) >= 3 && after.getOrDefault(month, 0) < 3) spots.remove(id);
+        }
         // TODO 2-1: ids를 비우고 newIds를 담는다.
     	ids.clear();
     	ids.addAll(newIds);
@@ -155,37 +172,52 @@ public class FloorPane extends JPanel {
     	int maxX = Math.max(0, w - cs.width);
     	int maxY = Math.max(0, h - cs.height);
 
-        // TODO 6-7: 이미 위치(spots)가 있는 카드들의 사각형을 placed 리스트에 모은다.
-    	List<Rectangle> placed = new ArrayList<>();
-    	for (int id : ids)
-    	{
-    		double[] s = spots.get(id);
-    		if (s != null)
-    		{
-    			placed.add(new Rectangle((int) (s[0] * maxX), (int) (s[1] * maxY), cs.width, cs.height));
-    		}
-    	}
+        // 같은 월 3장 이상만 하나의 배치 단위로 취급한다. 피/점수 계산과 카드 ID는 바꾸지 않는다.
+        Map<Integer, List<Integer>> byMonth = new LinkedHashMap<>();
+        for (int id : ids) byMonth.computeIfAbsent(monthOf(id), key -> new ArrayList<>()).add(id);
+        List<List<Integer>> groups = new ArrayList<>();
+        Set<Integer> added = new HashSet<>();
+        for (int id : ids) {
+            List<Integer> same = byMonth.get(monthOf(id));
+            if (same.size() >= 3) {
+                if (added.add(monthOf(id))) groups.add(same);
+            } else groups.add(List.of(id));
+        }
+        stackRects.clear();
+        stackCounts.clear();
+        List<Rectangle> placed = new ArrayList<>();
+        for (List<Integer> group : groups) {
+            int count = group.size();
+            int dx = count == 1 ? 0 : Math.min(18, Math.max(0, (w - cs.width) / (count - 1)));
+            int dy = count == 1 ? 0 : Math.min(10, Math.max(0, (h - cs.height) / (count - 1)));
+            Dimension footprint = new Dimension(cs.width + dx * (count - 1), cs.height + dy * (count - 1));
+            int groupMaxX = Math.max(0, w - footprint.width), groupMaxY = Math.max(0, h - footprint.height);
+            double[] saved = spots.get(group.get(0));
+            Rectangle area = saved == null ? null : new Rectangle(
+                    Math.min(groupMaxX, (int) Math.round(saved[0] * maxX)),
+                    Math.min(groupMaxY, (int) Math.round(saved[1] * maxY)), footprint.width, footprint.height);
+            // 새 묶음의 가장자리까지 더미/다른 묶음과 충돌하는지 계산한다.
+            if (area == null || collides(area, deckZone, placed)) {
+                double[] chosen = pickSpot(groupMaxX, groupMaxY, footprint, deckZone, placed);
+                area = new Rectangle((int) (chosen[0] * groupMaxX), (int) (chosen[1] * groupMaxY), footprint.width, footprint.height);
+            }
+            placed.add(area);
+            for (int i = 0; i < count; i++) {
+                int id = group.get(i), x = area.x + i * dx, y = area.y + i * dy;
+                spots.put(id, new double[] {maxX == 0 ? 0 : (double) x / maxX, maxY == 0 ? 0 : (double) y / maxY});
+                cardViews.get(ids.indexOf(id)).setBounds(x, y, cs.width, cs.height);
+            }
+            if (count >= 3) {
+                stackRects.put(monthOf(group.get(0)), area);
+                stackCounts.put(monthOf(group.get(0)), count);
+            }
+        }
+    }
 
-        // TODO 6-8: 위치가 없는 새 카드마다 pickSpot()으로 위치를 정해 spots에 저장하고,
-        //           그 사각형도 placed에 추가한다.
-    	for (int id : ids)
-    	{
-    		if (spots.containsKey(id))
-    		{
-    			continue;   // 이미 위치가 있는 카드는 건너뜀
-    		}
-    		double[] s = pickSpot(maxX, maxY, cs, deckZone, placed);
-    		spots.put(id, s);
-    		placed.add(new Rectangle((int) (s[0] * maxX), (int) (s[1] * maxY), cs.width, cs.height));
-    	}
-
-        // TODO 6-9: 모든 카드에 setBounds로 위치와 크기를 적용한다.
-        //           cardViews.get(i)와 ids.get(i)는 같은 카드
-    	for (int i = 0; i < ids.size(); i++)
-    	{
-    		double[] s = spots.get(ids.get(i));
-    		cardViews.get(i).setBounds((int) (s[0] * maxX), (int) (s[1] * maxY), cs.width, cs.height);
-    	}
+    private boolean collides(Rectangle area, Rectangle deckZone, List<Rectangle> placed) {
+        if (area.intersects(deckZone)) return true;
+        for (Rectangle other : placed) if (area.intersects(other)) return true;
+        return false;
     }
 
     // 무작위 후보 중 겹침이 가장 적은 위치(비율 {fx, fy})를 돌려준다.
@@ -238,6 +270,20 @@ public class FloorPane extends JPanel {
     @Override
     protected void paintChildren(Graphics g) {
         super.paintChildren(g);
+        // 패의 테두리를 어긋나게 드러내고 장수도 표시해 뻑 등 같은 월 묶음을 구별한다.
+        Graphics2D label = (Graphics2D) g.create();
+        label.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        label.setFont(label.getFont().deriveFont(Font.BOLD, 13f));
+        for (Map.Entry<Integer, Rectangle> entry : stackRects.entrySet()) {
+            Rectangle area = entry.getValue();
+            String count = stackCounts.get(entry.getKey()) + "장";
+            int width = label.getFontMetrics().stringWidth(count) + 12;
+            label.setColor(new Color(0, 0, 0, 190));
+            label.fillRoundRect(area.x + 4, area.y + 4, width, 22, 10, 10);
+            label.setColor(Color.WHITE);
+            label.drawString(count, area.x + 10, area.y + 20);
+        }
+        label.dispose();
         // TODO 9-1: stock이 0 이하이거나 deckViews가 비어 있으면 return
         if (stock <= 0 || deckViews.isEmpty())
         {
