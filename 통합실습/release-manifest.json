@@ -1,5 +1,5 @@
 {
-  "commit": "00c41014f9020a0d1b037ee486bca6113d1d6aaf",
+  "commit": "5368dca996c7d95ccfc6db65e1bcf5934050f934",
   "modifiedUpstreamFiles": [
     "src/UI/CapturePane.java",
     "src/UI/FeltPanel.java",
@@ -20,28 +20,32 @@
       "sha256": "8c1315aed681b8357649a2646244f0e411a4cf4dd7e6f9efba5ac046a0fc2123"
     },
     {
-      "path": "CHANGELOG_INTEGRATION.txt",
-      "sha256": "6dbad6d6ef7a89e1ae3f3bc9d52bed88a30a7bbebfa939606112f833e817aa3b"
+      "path": "bgm/Game.wav",
+      "sha256": "1c612ab63b0a81cd1215076f838e1488d50b2ffb0c15fda11c1571f9e264cf7e"
     },
     {
-      "path": "INTEGRATION_README.md",
-      "sha256": "98ecf02df2026f35d8dbc66691eca6e0ed33382261b16df5b3207e8742e931c1"
-    },
-    {
-      "path": "README.md",
-      "sha256": "d1630ac2a4b117e1a442d28ad8486e18f647403c59cc04b77729d1eef3b50448"
+      "path": "bgm/Lobby.wav",
+      "sha256": "ca5f7a9b11858cc129cec7348e4b06ba496d332014e8d785b415251a80129155"
     },
     {
       "path": "build.cmd",
-      "sha256": "c8390996432e6a20f6620527ef6370d58ffd03c583c98a36d728503e30ce4971"
+      "sha256": "740409fb5fdc2c108c03bd509757220bf14caf7d4b941e52c9226effa1695c72"
     },
     {
       "path": "build.ps1",
-      "sha256": "699f8288d7bcfda8bd369c0ab2e407c6d77736c1ffcd2327f3d84d1798b92405"
+      "sha256": "b9d07d286b311a0b4e1a2f3cd06493c0611185d7939e6a2b8213f55e3102df81"
+    },
+    {
+      "path": "CHANGELOG_INTEGRATION.txt",
+      "sha256": "35e55e9700d5c8a4e149a19629d23c7e25ce53b6e1e559e3c2e27a97e08344d9"
     },
     {
       "path": "data/cards.json",
       "sha256": "36dc061c15d9f1f66caf1bf69c9226a34c583b39fb09fac123c0744e5f26c357"
+    },
+    {
+      "path": "docs/card-resources.md",
+      "sha256": "263f4992fe8ca6a4f4336685e3c49ba25257a8b2f2a184701224010d0755f078"
     },
     {
       "path": "docs/CLIENT_UI.md",
@@ -50,10 +54,6 @@
     {
       "path": "docs/GAME_LOGIC.md",
       "sha256": "209d921e9191e348425589382bf2cfadc657c181ae0996377db5d21a294e189e"
-    },
-    {
-      "path": "docs/card-resources.md",
-      "sha256": "263f4992fe8ca6a4f4336685e3c49ba25257a8b2f2a184701224010d0755f078"
     },
     {
       "path": "docs/protocol.md",
@@ -292,40 +292,20 @@
       "sha256": "12f781c83af137268ef9c78d61c3f8b0fdbc4876a0b25bbc96699299ab46315e"
     },
     {
+      "path": "integration-results/BgmIntegrationCheck_20261217.txt",
+      "sha256": "1dac1c3a2093c6d02a1e067beb9f92b632db40e2f42e048507413570ac355741"
+    },
+    {
       "path": "integration-results/FinishUiCheck.txt",
       "sha256": "e93807683f878d71beea409c56f4614cf7a15c013b7df5a0b86fc06eb5344582"
     },
     {
-      "path": "integration-results/LOGIC_TCP_RESULTS.txt",
-      "sha256": "0dd7a8fab4601349fc95ef6ac2315143fa30aca83df53fea651abea40915863f"
+      "path": "integration-results/FinishUiCheck_20261217.txt",
+      "sha256": "a54de355bd606f99870fbb66439a6e6d4ee27f3fb81704fe773e331ce491f3a9"
     },
     {
-      "path": "integration-results/LatestLayoutCheck.txt",
-      "sha256": "1adf6b797907cc1912af9a4a79abe6fc12d97aa1411ddd04f2ac4f11299582b5"
-    },
-    {
-      "path": "integration-results/LatestUiCheck.txt",
-      "sha256": "94dce3d38fbe0f80b57121f6f7e3d570238f77a975c04d78cf48ea4e58681605"
-    },
-    {
-      "path": "integration-results/RealDeadlineCheck.txt",
-      "sha256": "f07cdd8edb0f8cc0447db2c2c1275547d2c8985e29bb647634e6629b36958158"
-    },
-    {
-      "path": "integration-results/ReconnectCheck.txt",
-      "sha256": "6c90b19215b01c7281f2fd7e38723d81fdb310acade82b624622ac888adf853b"
-    },
-    {
-      "path": "integration-results/SUMMARY.txt",
-      "sha256": "b3e250ba1739899db19d9665e3a8cde77f4c5c416f8f37947a4e9b471481635b"
-    },
-    {
-      "path": "integration-results/ServerUpdateCheck.txt",
-      "sha256": "a0a09bf26ddff6e35be658387b55ec3f8751c89c25cbd70b9b970e629c52bd4e"
-    },
-    {
-      "path": "integration-results/SpecialUiCheck.txt",
-      "sha256": "cf0c0d227f4c3e421f236d7a7244a152e141ea694858e68db5430df2af236418"
+      "path": "integration-results/FullGameCheck_20261217.txt",
+      "sha256": "15a53fc22f3cac04e1e673f522984e4e5a110ee500460e35162413e737deed5d"
     },
     {
       "path": "integration-results/latest-screens/01-lobby.png",
@@ -337,15 +317,15 @@
     },
     {
       "path": "integration-results/latest-screens/03-deal-and-countdown.png",
-      "sha256": "d6d32f1585e556bd084e08b94f1a9e70009ca8bac44fc35c2ccf3c8974a0fd38"
+      "sha256": "b66825f1154e79175329230c720777c3719ef921d48f8f1ba4bd646f984a99c2"
     },
     {
       "path": "integration-results/latest-screens/04-captures-A.png",
-      "sha256": "da6b8b08c97e580884bbe7b229ecbf653a3700e83c112478f8598f086e2ba2bf"
+      "sha256": "dd0f55ac9f7d026982d65b7f045c7713868105f2b7598a691be07907c2a03603"
     },
     {
       "path": "integration-results/latest-screens/05-captures-B.png",
-      "sha256": "6c47027a56a96fc5a29bf831f5f075f97982d32108bb3b08c7149f5682b5c888"
+      "sha256": "d9dc306c22aa076e42387560b7c8da30dff7a4035506bd991d222de387992e27"
     },
     {
       "path": "integration-results/latest-screens/06-reconnect-screen.png",
@@ -354,6 +334,22 @@
     {
       "path": "integration-results/latest-screens/07-reconnected-lobby.png",
       "sha256": "f7c5b70a108beb16a01b7c94e0f962bb59449a3cbdeaf68d668a97999d212729"
+    },
+    {
+      "path": "integration-results/LATEST_SYNC_20261217.txt",
+      "sha256": "a5a0eaf6f772900752271c76ff62993f01ecd48ae807b52eab3039bd301a85c6"
+    },
+    {
+      "path": "integration-results/LatestLayoutCheck.txt",
+      "sha256": "1adf6b797907cc1912af9a4a79abe6fc12d97aa1411ddd04f2ac4f11299582b5"
+    },
+    {
+      "path": "integration-results/LatestUiCheck.txt",
+      "sha256": "94dce3d38fbe0f80b57121f6f7e3d570238f77a975c04d78cf48ea4e58681605"
+    },
+    {
+      "path": "integration-results/LOGIC_TCP_RESULTS.txt",
+      "sha256": "0dd7a8fab4601349fc95ef6ac2315143fa30aca83df53fea651abea40915863f"
     },
     {
       "path": "integration-results/normal-screens/after-A.png",
@@ -374,6 +370,18 @@
     {
       "path": "integration-results/normal-screens/lobby.png",
       "sha256": "74aba0661dc0f0215f72da3bba556d5475929d04f2e78dad7ccdb83218bea637"
+    },
+    {
+      "path": "integration-results/RealDeadlineCheck.txt",
+      "sha256": "f07cdd8edb0f8cc0447db2c2c1275547d2c8985e29bb647634e6629b36958158"
+    },
+    {
+      "path": "integration-results/ReconnectCheck.txt",
+      "sha256": "6c90b19215b01c7281f2fd7e38723d81fdb310acade82b624622ac888adf853b"
+    },
+    {
+      "path": "integration-results/ServerUpdateCheck.txt",
+      "sha256": "a0a09bf26ddff6e35be658387b55ec3f8751c89c25cbd70b9b970e629c52bd4e"
     },
     {
       "path": "integration-results/special-screens/bomb-after-A.png",
@@ -456,6 +464,22 @@
       "sha256": "11193cbbd3548279be084088da1193da306236a386f61787a6b0856f680cb06d"
     },
     {
+      "path": "integration-results/SpecialUiCheck.txt",
+      "sha256": "cf0c0d227f4c3e421f236d7a7244a152e141ea694858e68db5430df2af236418"
+    },
+    {
+      "path": "integration-results/SUMMARY.txt",
+      "sha256": "b3e250ba1739899db19d9665e3a8cde77f4c5c416f8f37947a4e9b471481635b"
+    },
+    {
+      "path": "integration-results/TcpCheck_20261217.txt",
+      "sha256": "c5f71d4616ba4883ba1248e0cd521332bc0533b74fe405ecde102a96cbbdbf4f"
+    },
+    {
+      "path": "integration-tests/gsg/client/ui/BgmIntegrationCheck.java",
+      "sha256": "bb3e5151f564d1f0cd5a519508a3d13eaabcc984ba5212e78d4deda2289281ee"
+    },
+    {
       "path": "integration-tests/gsg/client/ui/FinalReportCheck.java",
       "sha256": "0ebdf6dbad85c9a38c640727f3b3bc21b79d300ca9b806ab8576eb76e0b3deb7"
     },
@@ -496,12 +520,20 @@
       "sha256": "e2e552147043f11b244473c033763322ab44e6f72ee2b2d107cd1e200280358d"
     },
     {
+      "path": "INTEGRATION_README.md",
+      "sha256": "0b056312ab5c29db3176a0113729cacf4a213933c1a3710978f4729c3d62f83c"
+    },
+    {
       "path": "lib/gson-2.13.1.jar",
       "sha256": "94855942d4992f112946d3de1c334e709237b8126d8130bf07807c018a4a2120"
     },
     {
       "path": "pom.xml",
-      "sha256": "62f60af6d7ace9a06e7a0b41308944925188a0534edaae7f08961c685692efdc"
+      "sha256": "08cee70c48cd3505ab74b7b354716ffb853bf4dc295a1c7563896ce249600a9f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d1630ac2a4b117e1a442d28ad8486e18f647403c59cc04b77729d1eef3b50448"
     },
     {
       "path": "run-client-A.cmd",
@@ -524,24 +556,12 @@
       "sha256": "11492d1bc0a39acfc77843898f29fc1e20c36f0c01a46b1cc58e14e6107cfe46"
     },
     {
-      "path": "src/GameLogic/README.md",
-      "sha256": "3372cdb0754402f29c296f2d8d0420bd0350cf6b342274cbacda65388eb2eb96"
-    },
-    {
-      "path": "src/GameLogic/TEST_RESULTS.txt",
-      "sha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
-    },
-    {
-      "path": "src/GameLogic/TEST_RESULTS_JDK21.txt",
-      "sha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
-    },
-    {
-      "path": "src/GameLogic/TEST_RESULTS_JDK26.txt",
-      "sha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
-    },
-    {
       "path": "src/GameLogic/pom.xml",
       "sha256": "b16ffddbbd0b98b5ea1fe3057527bff842471836bea5b46030eda4e68d702e23"
+    },
+    {
+      "path": "src/GameLogic/README.md",
+      "sha256": "3372cdb0754402f29c296f2d8d0420bd0350cf6b342274cbacda65388eb2eb96"
     },
     {
       "path": "src/GameLogic/run-checks.ps1",
@@ -636,8 +656,48 @@
       "sha256": "d628922da6e76cbdad5f65f7361cdbb5eb307d43e81a2bc02c90ae7ddff3164d"
     },
     {
+      "path": "src/GameLogic/TEST_RESULTS.txt",
+      "sha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS_JDK21.txt",
+      "sha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
+    },
+    {
+      "path": "src/GameLogic/TEST_RESULTS_JDK26.txt",
+      "sha256": "6859a6c7a3b854013456d58f790dfeed4b40cf593116b2f978f8861e7ccc306b"
+    },
+    {
       "path": "src/GameLogic/검증기록.md",
       "sha256": "514ab9e19058ced57e43bc139f2a60be7f527da29b20ade0cca5e11e54074fe5"
+    },
+    {
+      "path": "src/server/GameRoom.java",
+      "sha256": "dbefa08d6ce824a41e5d0cd2be5ff745dfba4bcac71a637d41f7fdd0c5e1e4b3"
+    },
+    {
+      "path": "src/server/GameUser.java",
+      "sha256": "fb861677f3db525fd8f912f342e5d08687eef7680713a852ebb8b87086700fcb"
+    },
+    {
+      "path": "src/server/NETWORK_SERVER.md",
+      "sha256": "3931c86dc3aa4d36d1fd1e9d6157c26a3a110885319a5b9eb341634f31f7bf82"
+    },
+    {
+      "path": "src/server/protocol/Message.java",
+      "sha256": "f2ffc27c5a8fad5ae06afc04cb72630a7c0a3f0b88606298032dd5924a1d8137"
+    },
+    {
+      "path": "src/server/RoomManager.java",
+      "sha256": "0e87348177e87a991b40815597d96b7a1e6577d270a7319f6b6f9d6cf2d34866"
+    },
+    {
+      "path": "src/server/ServerMain.java",
+      "sha256": "25c42ca9bed0942bb20d70d3fb95bff7ab03fccb41716cf7fe9095835fc96fe8"
+    },
+    {
+      "path": "src/UI/BgmPlayer.java",
+      "sha256": "063900fccfd50eaa6d0790a9ddbc7189f7a4fe4eee3a52d3fce4afce3868ee1b"
     },
     {
       "path": "src/UI/CapturePane.java",
@@ -677,11 +737,11 @@
     },
     {
       "path": "src/UI/LobbyPanel.java",
-      "sha256": "290ba4f9f813eebfde870dff071540068550f9ea0a10cd802cdbd10bcd4d06f1"
+      "sha256": "8fe72e426d749ab894ced4cc938343cbbe7a67a014aef5fda7ddc2c3d1e375ee"
     },
     {
       "path": "src/UI/MainFrame.java",
-      "sha256": "dfad88f6029492a2b5426d2a88e79abb255bb8714af0e7b6d696706d11dc051d"
+      "sha256": "918bac545530475b2acdd9e5d276e4d7e586313226c8370c5224ea98b4af1ab8"
     },
     {
       "path": "src/UI/RoomRow.java",
@@ -690,30 +750,6 @@
     {
       "path": "src/UI/Session.java",
       "sha256": "c5028fbbe98b8789049259dc56801bb5d2b842fe38a2c2d19f15cf7fe7b6247a"
-    },
-    {
-      "path": "src/server/GameRoom.java",
-      "sha256": "dbefa08d6ce824a41e5d0cd2be5ff745dfba4bcac71a637d41f7fdd0c5e1e4b3"
-    },
-    {
-      "path": "src/server/GameUser.java",
-      "sha256": "fb861677f3db525fd8f912f342e5d08687eef7680713a852ebb8b87086700fcb"
-    },
-    {
-      "path": "src/server/NETWORK_SERVER.md",
-      "sha256": "3931c86dc3aa4d36d1fd1e9d6157c26a3a110885319a5b9eb341634f31f7bf82"
-    },
-    {
-      "path": "src/server/RoomManager.java",
-      "sha256": "0e87348177e87a991b40815597d96b7a1e6577d270a7319f6b6f9d6cf2d34866"
-    },
-    {
-      "path": "src/server/ServerMain.java",
-      "sha256": "25c42ca9bed0942bb20d70d3fb95bff7ab03fccb41716cf7fe9095835fc96fe8"
-    },
-    {
-      "path": "src/server/protocol/Message.java",
-      "sha256": "f2ffc27c5a8fad5ae06afc04cb72630a7c0a3f0b88606298032dd5924a1d8137"
     },
     {
       "path": "ui-demo/index.html",

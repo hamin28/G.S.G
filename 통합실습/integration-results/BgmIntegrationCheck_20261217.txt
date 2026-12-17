@@ -1,0 +1,20 @@
+클라이언트 접속: player-1cc914bc-0253-4217-abc7-f8aa8a45bce8
+[송신] {"type":"JOIN","requestId":"req-1","payload":{"nickname":"BgmCheck"}}
+[수신] ACK (세션 정보 생략)
+[송신] {"type":"LIST_ROOMS","requestId":"req-2","payload":{}}
+[수신] {"type":"ACK","requestId":"req-2","payload":{"requestType":"LIST_ROOMS"}}
+[수신] {"type":"ROOM_LIST","payload":{"rooms":[]}}
+PASS: /resource/bgm/Lobby.wav is open, running and advancing
+PASS: /resource/bgm/Game.wav is open, running and advancing
+[송신] {"type":"LIST_ROOMS","requestId":"req-3","payload":{}}
+[수신] {"type":"ACK","requestId":"req-3","payload":{"requestType":"LIST_ROOMS"}}
+[수신] {"type":"ROOM_LIST","payload":{"rooms":[]}}
+PASS: /resource/bgm/Lobby.wav is open, running and advancing
+BGM PASS: original WAV decode, real JOIN, lobby/game/lobby view transitions
+[송신] {"type":"LIST_ROOMS","requestId":"req-4","payload":{}}
+[수신] {"type":"ACK","requestId":"req-4","payload":{"requestType":"LIST_ROOMS"}}
+[수신] {"type":"ROOM_LIST","payload":{"rooms":[]}}
+[송신] {"type":"LIST_ROOMS","requestId":"req-5","payload":{}}
+[수신] {"type":"ACK","requestId":"req-5","payload":{"requestType":"LIST_ROOMS"}}
+[수신] {"type":"ROOM_LIST","payload":{"rooms":[]}}
+[카드] 이미지 미리 읽기 완료 (6358ms)

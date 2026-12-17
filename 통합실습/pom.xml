@@ -22,6 +22,7 @@
     <resources>
       <resource><directory>hwatu_image</directory><targetPath>resource/hwatu_image</targetPath></resource>
       <resource><directory>data</directory><targetPath>data</targetPath></resource>
+      <resource><directory>bgm</directory><targetPath>resource/bgm</targetPath></resource>
     </resources>
     <plugins>
       <plugin>

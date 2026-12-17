@@ -25,4 +25,9 @@ New-Item -ItemType Directory -Path $images -Force | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'hwatu_image') -File | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination $images
 }
+$music=Join-Path $classes 'resource/bgm'
+New-Item -ItemType Directory -Path $music -Force | Out-Null
+Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'bgm') -File | ForEach-Object {
+    Copy-Item -LiteralPath $_.FullName -Destination $music
+}
 Write-Output 'BUILD PASSED: GitHub UI + server + game logic (Java 21)'

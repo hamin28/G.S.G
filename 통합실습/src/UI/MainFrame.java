@@ -16,6 +16,7 @@ import com.google.gson.JsonObject;
 public class MainFrame extends JFrame {
 	private final CardLayout cards = new CardLayout();
 	private final JPanel root = new JPanel(cards);
+	private final BgmPlayer bgm = new BgmPlayer();
 
 	private final GameClient client = new GameClient(); // [8-1] 서버와의 통로
 	private final Session session = new Session(); // [8-3] 서버가 알려 준 내 정보
@@ -106,11 +107,13 @@ public class MainFrame extends JFrame {
 		lobbyRefreshTimer.stop();
 		game.enterRoom(roomId);
 		cards.show(root, "game");
+		bgm.playLoop("/resource/bgm/Game.wav");
 	}
 
 	private void showLobby() {
 		lobby.updateProfile();
 		cards.show(root, "lobby");
+		bgm.playLoop("/resource/bgm/Lobby.wav");
 		lobby.refreshAutomatically();
 		lobbyRefreshTimer.restart();
 	}

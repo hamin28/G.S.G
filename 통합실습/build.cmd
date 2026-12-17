@@ -23,5 +23,7 @@ for /r "%~dp0src\GameLogic\src\main\java" %%f in (*.java) do (
 if errorlevel 1 (popd & exit /b 1)
 xcopy "hwatu_image\*" "target\classes\resource\hwatu_image\" /E /I /Y >nul
 if errorlevel 1 (popd & exit /b 1)
+xcopy "bgm\*" "target\classes\resource\bgm\" /E /I /Y >nul
+if errorlevel 1 (popd & exit /b 1)
 echo BUILD PASSED
 popd

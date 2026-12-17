@@ -1,0 +1,11 @@
+2026-12-17 latest integration sync
+Team main: 5368dca996c7d95ccfc6db65e1bcf5934050f934
+PASS: PowerShell build.ps1 and native Windows CMD build.cmd, Java 21.
+PASS: original BgmPlayer.java and Game.wav/Lobby.wav copied byte-for-byte.
+PASS: real JOIN + MainFrame lobby/game/lobby transitions; clips open, running, frame position advancing.
+PASS: game logic 49,413 checks; 2,000 complete seeded rounds.
+PASS: TCP 80 rounds (NORMAL 79, TONGTONG 1), 9,859 checks.
+PASS: existing two-window FinishUiCheck, 63 checks (chat, nickname, face-up dealer, timer, captures, forfeit, reconnect balance).
+Retained latest team lobby automatic refresh and all prior integration adaptations.
+Different-laptop Wi-Fi session: not executed in this automated check.
+No new game/server rules or BGM playback behavior introduced.

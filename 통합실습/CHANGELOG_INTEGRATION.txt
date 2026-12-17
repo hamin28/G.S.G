@@ -1,3 +1,9 @@
+2026-12-17 latest integration
+Team main: 5368dca996c7d95ccfc6db65e1bcf5934050f934
+Kept automatic lobby refresh, existing integration adaptations and all game/server rules.
+Copied original BgmPlayer and WAV files byte-for-byte; applied three original MainFrame BGM lines.
+Included bgm resources for Maven, CMD and PowerShell builds.
+
 2026-12-14 latest integration
 Team main: 00c41014f9020a0d1b037ee486bca6113d1d6aaf
 
