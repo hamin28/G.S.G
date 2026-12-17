@@ -101,13 +101,13 @@ public class MainFrame extends JFrame {
 		lobbyRefreshTimer.stop();
 		game.enterRoom(roomId);
 		cards.show(root, "game");
-		bgm.playLoop("/resource/bgm/game.wav");
+		bgm.playLoop("/resource/bgm/Game.wav");
 	}
 
 	private void showLobby() {
 		lobby.updateProfile();
 		cards.show(root, "lobby");
-		bgm.playLoop("/resource/bgm/lobby.wav");
+		bgm.playLoop("/resource/bgm/Lobby.wav");
 		lobby.refreshAutomatically();
 		lobbyRefreshTimer.restart();
 	}
