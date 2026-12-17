@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 import javax.swing.BorderFactory;
@@ -27,6 +28,8 @@ public class LobbyPanel extends JPanel {
     private final JLabel money = new JLabel("보유금 : -");
     private final GameClient client;
     private final Session session;
+    private JsonElement displayedRooms;
+    private boolean automaticRefreshPending;
     private final Consumer<String> onEnterRoom;                   // 방에 들어가기로 정해지면 (roomId) 실행
 
     // [8-4] 가짜 방 대신 서버와 대화하도록 client, session을 받음. 입장 동작에는 방 ID를 넘겨 줌
@@ -103,11 +106,24 @@ public class LobbyPanel extends JPanel {
         });
     }
 
+    void refreshAutomatically() {
+        if (automaticRefreshPending) return;
+        automaticRefreshPending = true;
+        client.request("LIST_ROOMS", new JsonObject(), resp -> automaticRefreshPending = false);
+    }
+
+    void resetRefresh() {
+        automaticRefreshPending = false;
+    }
+
     // [8-4] ROOM_LIST 이벤트: 목록을 지우고 서버가 준 방들로 다시 채움
     // TODO(확인): 방 목록 필드 이름 (아래는 rooms / roomId / title / status / playerCount / maxPlayers 로 가정)
     public void setRooms(JsonObject body) {
-        listPanel.removeAll();
         JsonElement roomsEl = body.get("rooms");
+        // 목록이 그대로면 입장 버튼과 스크롤 위치를 유지한다.
+        if (listPanel.getComponentCount() > 0 && Objects.equals(displayedRooms, roomsEl)) return;
+        displayedRooms = roomsEl;
+        listPanel.removeAll();
         int shown = 0;
         if (roomsEl != null && roomsEl.isJsonArray()) {
             for (JsonElement e : roomsEl.getAsJsonArray()) {

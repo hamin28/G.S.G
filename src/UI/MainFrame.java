@@ -1,11 +1,14 @@
 package gsg.client.ui;
 
 import java.awt.CardLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.Timer;
 
 import com.google.gson.JsonObject;
 
@@ -15,7 +18,8 @@ public class MainFrame extends JFrame {
 
 	private final GameClient client = new GameClient(); // [8-1] 서버와의 통로
 	private final Session session = new Session(); // [8-3] 서버가 알려 준 내 정보
-	private LobbyPanel lobby;
+	private final LobbyPanel lobby;
+	private final Timer lobbyRefreshTimer;
 	private GamePanel game;
 	private final String presetNickname; // 개발 중 닉네임 입력창을 건너뛰고 싶을 때 (null이면 물어봄)
 
@@ -42,17 +46,11 @@ public class MainFrame extends JFrame {
 		}
 
 		// 로비 화면: 방에 들어가기로 정해지면(roomId) 게임 화면으로 전환
-		lobby = new LobbyPanel(client, session, roomId -> {
-			game.enterRoom(roomId);
-			cards.show(root, "game");
-		});
+		lobby = new LobbyPanel(client, session, this::showGame);
+		lobbyRefreshTimer = new Timer(2_000, e -> lobby.refreshAutomatically());
 
 		// 게임 화면: 나가기를 마치면 로비로 돌아가 방 목록을 새로 받음
-		game = new GamePanel(client, session, () -> {
-			lobby.updateProfile();
-			cards.show(root, "lobby");
-			lobby.refresh();
-		});
+		game = new GamePanel(client, session, this::showLobby);
 
 		root.add(lobby, "lobby");
 		root.add(game, "game");
@@ -60,6 +58,16 @@ public class MainFrame extends JFrame {
 
 		setSize(1240, 820);
 		setLocationRelativeTo(null);
+
+		addWindowListener(new WindowAdapter() {
+			@Override public void windowClosing(WindowEvent e) {
+				lobbyRefreshTimer.stop();
+			}
+
+			@Override public void windowClosed(WindowEvent e) {
+				lobbyRefreshTimer.stop();
+			}
+		});
 
 		join(); // [8-3] 닉네임으로 서버에 등록
 	}
@@ -84,9 +92,21 @@ public class MainFrame extends JFrame {
 			JsonObject b = Jx.body(resp);
 			session.playerId = Jx.str(b, "playerId");
 			session.balance = Jx.lng(b, "balance", 0);
-			lobby.updateProfile();
-			lobby.refresh(); // 방 목록 요청
+			showLobby();
 		});
+	}
+
+	private void showGame(String roomId) {
+		lobbyRefreshTimer.stop();
+		game.enterRoom(roomId);
+		cards.show(root, "game");
+	}
+
+	private void showLobby() {
+		lobby.updateProfile();
+		cards.show(root, "lobby");
+		lobby.refreshAutomatically();
+		lobbyRefreshTimer.restart();
 	}
 
 	// 닉네임 입력창 (1~12자, 서버 규칙과 같게 검사)
@@ -111,7 +131,7 @@ public class MainFrame extends JFrame {
 		JsonObject b = Jx.body(msg);
 		switch (type) {
 		case "ROOM_LIST":
-			lobby.setRooms(b);
+			if (lobby.isVisible()) lobby.setRooms(b);
 			break;
 		case "ROOM_STATE":
 			game.onRoomState(b);
@@ -145,6 +165,7 @@ public class MainFrame extends JFrame {
 
 	// 연결이 끊어졌을 때
 	private void onDisconnected() {
+		lobbyRefreshTimer.stop();
 		JOptionPane.showMessageDialog(this, "서버와의 연결이 끊어졌습니다.", "연결 종료", JOptionPane.ERROR_MESSAGE);
 		System.exit(0); // TODO(선택): 다시 접속하는 기능
 	}
